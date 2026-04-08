@@ -1,1 +1,1 @@
-# finance-billing-service
+# Finance & Billing Service
