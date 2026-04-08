@@ -1,14 +1,20 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "pre_invoices")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+
 public class PreInvoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

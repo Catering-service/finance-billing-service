@@ -1,13 +1,19 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "invoices")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+
 public class Invoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

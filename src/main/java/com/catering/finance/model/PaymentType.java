@@ -1,10 +1,16 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 @Entity
 @Table(name = "payment_type")
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+
 public class PaymentType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
