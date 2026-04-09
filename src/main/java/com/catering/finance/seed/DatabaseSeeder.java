@@ -33,78 +33,62 @@ public class DatabaseSeeder {
             }
 
             // PaymentType
-            PaymentType cash = paymentTypeRepository.save(
-                    PaymentType.builder().paymentType("Cash").build()
-            );
-
-            PaymentType card = paymentTypeRepository.save(
-                    PaymentType.builder().paymentType("Card").build()
-            );
+            PaymentType cash = paymentTypeRepository.save(new PaymentType("Cash"));
+            PaymentType card = paymentTypeRepository.save(new PaymentType("Card"));
 
             // Invoice
-            Invoice invoice1 = invoiceRepository.save(
-                    Invoice.builder()
-                            .invoiceNumber("INV-1001")
-                            .issueDate(LocalDateTime.now().minusDays(5))
-                            .paymentDue(LocalDateTime.now().plusDays(25))
-                            .build()
-            );
+            Invoice invoice1 = invoiceRepository.save(new Invoice(
+                    "Inv-1001",
+                    LocalDateTime.now().minusDays(5),
+                    LocalDateTime.now().plusDays(25)
+            ));
 
-            Invoice invoice2 = invoiceRepository.save(
-                    Invoice.builder()
-                            .invoiceNumber("INV-1002")
-                            .issueDate(LocalDateTime.now().minusDays(3))
-                            .paymentDue(LocalDateTime.now().plusDays(27))
-                            .build()
-            );
+
+            Invoice invoice2 = invoiceRepository.save(new Invoice(
+                    "Inv-1002",
+                    LocalDateTime.now().minusDays(3),
+                    LocalDateTime.now().plusDays(27)
+            ));
 
             // PreInvoice
-            PreInvoice preInvoice1 = preInvoiceRepository.save(
-                    PreInvoice.builder()
-                            .eventId(101)
-                            .preInvoiceNumber("PRE-5001")
-                            .issueDate(LocalDateTime.now().minusDays(6))
-                            .validUntil(LocalDateTime.now().plusDays(10))
-                            .totalPrice(new BigDecimal("1500.00"))
-                            .status("PENDING")
-                            .build()
-            );
+            PreInvoice preInvoice1 = preInvoiceRepository.save(new PreInvoice(
+                    101,
+                    "PRE-5001",
+                    LocalDateTime.now().minusDays(6),
+                    LocalDateTime.now().plusDays(10),
+                    new BigDecimal("1500.00"),
+                    "Pending"
+            ));
 
-            PreInvoice preInvoice2 = preInvoiceRepository.save(
-                    PreInvoice.builder()
-                            .eventId(102)
-                            .preInvoiceNumber("PRE-5002")
-                            .issueDate(LocalDateTime.now().minusDays(4))
-                            .validUntil(LocalDateTime.now().plusDays(12))
-                            .totalPrice(new BigDecimal("2200.00"))
-                            .status("PAID")
-                            .build()
-            );
+            PreInvoice preInvoice2 = preInvoiceRepository.save(new PreInvoice(
+                    102,
+                    "PRE-5002",
+                    LocalDateTime.now().minusDays(4),
+                    LocalDateTime.now().plusHours(12),
+                    new BigDecimal("2200.00"),
+                    "PAID"
+            ));
 
             // Payments
-            paymentRepository.save(
-                    Payment.builder()
-                            .preInvoice(preInvoice1)
-                            .paymentType(cash)
-                            .paymentExecutor("Marko")
-                            .date(LocalDateTime.now().minusDays(5))
-                            .price(new BigDecimal("1500.00"))
-                            .paid(false)
-                            .invoice(invoice1)
-                            .build()
-            );
+            Payment payment = paymentRepository.save(new Payment(
+                    preInvoice1,
+                    cash,
+                    "Marko",
+                    LocalDateTime.now().minusDays(5),
+                    new BigDecimal("1500.00"),
+                    false,
+                    invoice1
+            ));
 
-            paymentRepository.save(
-                    Payment.builder()
-                            .preInvoice(preInvoice2)
-                            .paymentType(card)
-                            .paymentExecutor("Amra")
-                            .date(LocalDateTime.now().minusDays(2))
-                            .price(new BigDecimal("2200.00"))
-                            .paid(true)
-                            .invoice(invoice2)
-                            .build()
-            );
+            Payment payment2 = paymentRepository.save(new Payment(
+                    preInvoice2,
+                    card,
+                    "Amra",
+                    LocalDateTime.now().minusDays(2),
+                    new BigDecimal("2200.00"),
+                    true,
+                    invoice2
+            ));
         };
     }
 }
