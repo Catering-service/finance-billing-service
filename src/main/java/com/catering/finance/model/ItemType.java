@@ -2,8 +2,8 @@ package com.catering.finance.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "item_type")
@@ -13,6 +13,9 @@ public class ItemType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "Name cannot be blank")
+    @Size(max = 50, message = "Name must be less than 50 characters")
+    @Column(unique = true)
     private String name;
 
 
@@ -56,7 +59,7 @@ public class ItemType {
     public boolean equals(Object o){
         if(this == o) return true;
         if(!(o instanceof ItemType that)) return false;
-        return id!= null && id.equals(that.id) && name.equals(that.name);
+        return id != null && id.equals(that.id);
     }
 
     // Hash

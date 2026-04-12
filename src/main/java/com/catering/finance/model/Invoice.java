@@ -1,7 +1,7 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDateTime;
 
@@ -14,9 +14,26 @@ public class Invoice {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "Invoice number cannot be blank")
+    @Size(max = 50, message = "Invoice number must be less than 50 characters")
+    @Column(nullable = false, unique = true)
     private String invoiceNumber;
+
+    @NotNull(message = "Issue date cannot be null")
+    @FutureOrPresent(message = "Issue date must be in the present or future")
+    @Column(nullable = false)
     private LocalDateTime issueDate;
+
+    @NotNull(message = "Payment due cannot be null")
+    @Future(message = "Payment due must be in the future")
+    @Column(nullable = false)
     private LocalDateTime paymentDue;
+
+    @AssertTrue(message = "Payment due must be after issue date")
+    public boolean isPaymentDueValid() {
+        if (issueDate == null || paymentDue == null) return true;
+        return paymentDue.isAfter(issueDate);
+    }
 
     // No-arg constructor
 
@@ -76,8 +93,7 @@ public class Invoice {
     public boolean equals(Object o){
         if(this == o) return true;
         if(!(o instanceof Invoice that)) return false;
-        return id!= null && id.equals(that.id) && invoiceNumber.equals(that.invoiceNumber)
-                && issueDate.equals(that.issueDate) && paymentDue.equals(that.paymentDue);
+        return id != null && id.equals(that.id);
     }
 
     // Hash

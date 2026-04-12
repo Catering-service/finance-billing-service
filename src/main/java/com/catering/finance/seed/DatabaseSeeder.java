@@ -45,19 +45,18 @@ public class DatabaseSeeder {
             // Invoice
             Invoice invoice1 = invoiceRepository.save(new Invoice(
                     "Inv-1001",
-                    LocalDateTime.now().minusDays(5),
+                    LocalDateTime.now().plusDays(1),
                     LocalDateTime.now().plusDays(25)
             ));
 
 
             Invoice invoice2 = invoiceRepository.save(new Invoice(
                     "Inv-1002",
-                    LocalDateTime.now().minusDays(3),
+                    LocalDateTime.now().plusDays(2),
                     LocalDateTime.now().plusDays(27)
             ));
 
             // Item Types
-            System.out.println("Seeding Item types?...");
             ItemType menu = itemTypeRepository.save(new ItemType("menu"));
             ItemType partner = itemTypeRepository.save(new ItemType("partner"));
             ItemType additional = itemTypeRepository.save(new ItemType("additional"));
@@ -66,22 +65,21 @@ public class DatabaseSeeder {
             PreInvoice preInvoice1 = preInvoiceRepository.save(new PreInvoice(
                     101,
                     "PRE-5001",
-                    LocalDateTime.now().minusDays(6),
+                    LocalDateTime.now().plusDays(1),
                     LocalDateTime.now().plusDays(10),
                     new BigDecimal("1500.00"),
-                    "Pending"
+                    "PENDING"
             ));
 
             PreInvoice preInvoice2 = preInvoiceRepository.save(new PreInvoice(
                     102,
                     "PRE-5002",
-                    LocalDateTime.now().minusDays(4),
+                    LocalDateTime.now().plusHours(2),
                     LocalDateTime.now().plusHours(12),
                     new BigDecimal("2200.00"),
                     "PAID"
             ));
 
-            System.out.println("Seeding PreInvoiceitems...");
             // PreInvoice Items for preInvoice1
             PreInvoiceItem preInvoiceItem1 = preInvoiceItemRepository.save(new PreInvoiceItem(
                     preInvoice1,

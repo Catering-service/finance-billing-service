@@ -1,7 +1,7 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 @Entity
@@ -12,18 +12,38 @@ public class PreInvoiceItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotNull(message = "Pre-invoice is required")
     @ManyToOne
-    @JoinColumn(name = "pre_invoice_id")
+    @JoinColumn(name = "pre_invoice_id", nullable = false)
     private PreInvoice pre_invoice;
+
+    @Size(max = 255, message = "Description must be less than 255 characters")
     private String description;
 
+    @NotNull(message = "Item type is required")
     @ManyToOne
-    @JoinColumn(name = "item_type_id")
+    @JoinColumn(name = "item_type_id", nullable = false)
     private ItemType item_type;
+
+    @NotNull(message = "Quantity is required")
+    @Min(value = 1, message = "Quantity must be at least 1")
     private Integer quantity;
+
+    @NotNull(message = "Unit price is required")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Unit price must be greater than 0")
     private BigDecimal unit_price;
+
+    @NotNull(message = "Total amount is required")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Total amount must be greater than 0")
     private BigDecimal total_amount;
 
+    @AssertTrue(message = "Total amount must equal quantity * unit price")
+    public boolean isTotalValid() {
+        if (quantity == null || unit_price == null || total_amount == null) return true;
+
+        BigDecimal expected = unit_price.multiply(BigDecimal.valueOf(quantity));
+        return expected.compareTo(total_amount) == 0;
+    }
     // No-arg constructor
 
     public PreInvoiceItem(){
@@ -109,10 +129,7 @@ public class PreInvoiceItem {
     public boolean equals(Object o){
         if(this == o) return true;
         if(!(o instanceof PreInvoiceItem that)) return false;
-        return id!= null && id.equals(that.id) && pre_invoice.equals(that.pre_invoice) &&
-                description.equals(that.description) && item_type.equals(that.item_type) &&
-                quantity.equals(that.quantity) && unit_price.equals(that.unit_price) &&
-                total_amount.equals(that.total_amount);
+        return id != null && id.equals(that.id);
     }
 
     // Hash

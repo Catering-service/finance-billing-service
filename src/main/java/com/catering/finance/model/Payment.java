@@ -1,11 +1,10 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
-import java.util.Objects;
 
 @Entity
 @Table(name = "payments")
@@ -15,22 +14,43 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotNull(message = "Pre-invoice is required")
     @OneToOne
-    @JoinColumn(name = "pre_invoice_id")
+    @JoinColumn(name = "pre_invoice_id", nullable = false)
     private PreInvoice preInvoice;
 
+    @NotNull(message = "Payment type is required")
     @ManyToOne
-    @JoinColumn(name = "payment_type_id")
+    @JoinColumn(name = "payment_type_id", nullable = false)
     private PaymentType paymentType;
 
+    @NotBlank(message = "Payment executor cannot be blank")
+    @Size(max = 100, message = "Payment executor must be less than 100 characters")
     private String paymentExecutor;
+
+    @NotNull(message = "Payment date is required")
+    @PastOrPresent(message = "Payment date cannot be in the future")
     private LocalDateTime date;
+
+    @NotNull(message = "Amount is required")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Amount must be greater than 0")
     private BigDecimal price;
+
+    @NotNull(message = "Payment status is required")
     private Boolean paid;
 
     @OneToOne
     @JoinColumn(name = "invoice_id")
     private Invoice invoice;
+
+    @AssertTrue(message = "Paid payments must have an invoice")
+    public boolean isInvoiceValid() {
+        if (paid == null) return true;
+        if (paid) {
+            return invoice != null;
+        }
+        return true;
+    }
 
     // No-args constructor
 
@@ -126,9 +146,7 @@ public class Payment {
     public boolean equals(Object o){
         if (this == o) return true;
         if(!(o instanceof Payment that)) return false;
-        return id!=null && id.equals(that.id) && preInvoice==that.preInvoice && paymentType.equals(that.paymentType) &&
-                !Objects.equals(paymentExecutor, that.paymentExecutor) && date.equals(that.date) && !Objects.equals(price, that.price) &&
-                paid.equals(that.paid) && invoice.equals(that.invoice);
+        return id != null && id.equals(that.id);
     }
 
     // Hash

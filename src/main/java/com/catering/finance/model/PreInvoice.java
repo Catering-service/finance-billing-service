@@ -1,12 +1,10 @@
 package com.catering.finance.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDateTime;
 import java.math.BigDecimal;
-import java.util.Objects;
-
 @Entity
 @Table(name = "pre_invoices")
 
@@ -16,13 +14,35 @@ public class PreInvoice {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotNull(message = "Event ID is required")
     private Integer eventId;
-    private String preInvoiceNumber;
-    private LocalDateTime issueDate;
-    private LocalDateTime validUntil;
-    private BigDecimal totalPrice;
-    private String status;
 
+    @NotBlank(message = "Pre-invoice number cannot be blank")
+    @Size(max = 50, message = "Pre-invoice number must be less than 50 characters")
+    @Column(name = "pre_invoice_number", nullable = false, unique = true)
+    private String preInvoiceNumber;
+
+    @NotNull(message = "Issue date is required")
+    @FutureOrPresent(message = "Issue date must be in the present or future")
+    private LocalDateTime issueDate;
+
+    @NotNull(message = "Valid until date is required")
+    @Future(message = "Valid until must be in the future")
+    private LocalDateTime validUntil;
+
+    @AssertTrue(message = "Valid until must be after issue date")
+    public boolean isValidPeriod() {
+        if (issueDate == null || validUntil == null) return true;
+        return validUntil.isAfter(issueDate);
+    }
+
+    @NotNull(message = "Total price is required")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Total price must be greater than 0")
+    private BigDecimal totalPrice;
+
+    @NotBlank(message = "Status is required")
+    @Pattern(regexp = "PENDING|PAID|CANCELLED", message = "Invalid status")
+    private String status;
 
     // No-arg constructor
 
@@ -110,9 +130,7 @@ public class PreInvoice {
     public boolean equals(Object o){
         if (this == o) return true;
         if(!(o instanceof PreInvoice that)) return false;
-        return id!=null && id.equals(that.id) && eventId.equals(that.eventId) && preInvoiceNumber.equals(that.preInvoiceNumber) &&
-                issueDate.equals(that.issueDate) && validUntil.equals(that.validUntil) && totalPrice.equals(that.totalPrice) &&
-                status.equals(that.status);
+        return id != null && id.equals(that.id);
     }
 
     // Hash

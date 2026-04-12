@@ -2,8 +2,7 @@ package com.catering.finance.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-
-import java.util.Objects;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "payment_type")
@@ -13,6 +12,9 @@ public class PaymentType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "Payment type cannot be blank")
+    @Size(max = 50, message = "Payment type be less than 50 characters")
+    @Column(unique = true)
     private String paymentType;
 
 
@@ -55,7 +57,7 @@ public class PaymentType {
     public boolean equals(Object o){
         if (this == o) return true;
         if(!(o instanceof PaymentType that)) return false;
-        return id!=null && id.equals(that.id) && paymentType.equals(that.paymentType);
+        return id != null && id.equals(that.id);
     }
 
     // Hash
