@@ -5,10 +5,14 @@ import com.catering.finance.model.Invoice;
 import com.catering.finance.model.Payment;
 import com.catering.finance.model.PaymentType;
 import com.catering.finance.model.PreInvoice;
+import com.catering.finance.model.PreInvoiceItem;
+import com.catering.finance.model.ItemType;
 import com.catering.finance.repository.InvoiceRepository;
 import com.catering.finance.repository.PaymentRepository;
 import com.catering.finance.repository.PaymentTypeRepository;
 import com.catering.finance.repository.PreInvoiceRepository;
+import com.catering.finance.repository.PreInvoiceItemRepository;
+import com.catering.finance.repository.ItemTypeRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,7 +28,9 @@ public class DatabaseSeeder {
             PreInvoiceRepository preInvoiceRepository,
             PaymentTypeRepository paymentTypeRepository,
             PaymentRepository paymentRepository,
-            InvoiceRepository invoiceRepository
+            InvoiceRepository invoiceRepository,
+            PreInvoiceItemRepository preInvoiceItemRepository,
+            ItemTypeRepository itemTypeRepository
     ) {
         return args -> {
 
@@ -50,6 +56,12 @@ public class DatabaseSeeder {
                     LocalDateTime.now().plusDays(27)
             ));
 
+            // Item Types
+            System.out.println("Seeding Item types?...");
+            ItemType menu = itemTypeRepository.save(new ItemType("menu"));
+            ItemType partner = itemTypeRepository.save(new ItemType("partner"));
+            ItemType additional = itemTypeRepository.save(new ItemType("additional"));
+
             // PreInvoice
             PreInvoice preInvoice1 = preInvoiceRepository.save(new PreInvoice(
                     101,
@@ -67,6 +79,46 @@ public class DatabaseSeeder {
                     LocalDateTime.now().plusHours(12),
                     new BigDecimal("2200.00"),
                     "PAID"
+            ));
+
+            System.out.println("Seeding PreInvoiceitems...");
+            // PreInvoice Items for preInvoice1
+            PreInvoiceItem preInvoiceItem1 = preInvoiceItemRepository.save(new PreInvoiceItem(
+                    preInvoice1,
+                    "Wedding Menu",
+                    menu,
+                    100,
+                    new BigDecimal("10.00"),
+                    new BigDecimal("1000.00")
+            ));
+
+            PreInvoiceItem preInvoiceItem2 = preInvoiceItemRepository.save(new PreInvoiceItem(
+                    preInvoice1,
+                    "DJ Service",
+                    partner,
+                    1,
+                    new BigDecimal("500.00"),
+                    new BigDecimal("500.00")
+            ));
+
+
+            // PreInvoice Items for preInvoice2
+            PreInvoiceItem preInvoiceItem3 = preInvoiceItemRepository.save(new PreInvoiceItem(
+                    preInvoice2,
+                    "Corporate Menu",
+                    menu,
+                    150,
+                    new BigDecimal("10.00"),
+                    new BigDecimal("1500.00")
+            ));
+
+            PreInvoiceItem preInvoiceItem4 = preInvoiceItemRepository.save(new PreInvoiceItem(
+                    preInvoice2,
+                    "Decoration",
+                    additional,
+                    1,
+                    new BigDecimal("700.00"),
+                    new BigDecimal("700.00")
             ));
 
             // Payments

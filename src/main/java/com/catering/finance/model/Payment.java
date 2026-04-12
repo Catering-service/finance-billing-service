@@ -28,7 +28,7 @@ public class Payment {
     private BigDecimal price;
     private Boolean paid;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "invoice_id")
     private Invoice invoice;
 
