@@ -52,16 +52,5 @@ public class PreInvoiceController {
     public void delete(@PathVariable Integer id){
         preInvoiceService.deletePreInvoice(id);
     }
-    /*GET    /api/predracuni
-GET    /api/predracuni/{id}
-POST   /api/predracuni
-PUT    /api/predracuni/{id}
-DELETE /api/predracuni/{id}
 
-plus
-
-GET    /api/predracuni/{id}/stavke
-POST   /api/predracuni/{id}/stavke
-DELETE /api/predracuni/{id}/stavke/{stavkaId}
-     */
 }
