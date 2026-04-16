@@ -1,6 +1,6 @@
 package com.catering.finance.repository;
 
-import com.catering.finance.model.PreInvoiceItem;
+import com.catering.finance.model.entity.PreInvoiceItem;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

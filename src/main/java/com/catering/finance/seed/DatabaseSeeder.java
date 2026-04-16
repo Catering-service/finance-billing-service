@@ -1,12 +1,12 @@
 package com.catering.finance.seed;
 
 
-import com.catering.finance.model.Invoice;
-import com.catering.finance.model.Payment;
-import com.catering.finance.model.PaymentType;
-import com.catering.finance.model.PreInvoice;
-import com.catering.finance.model.PreInvoiceItem;
-import com.catering.finance.model.ItemType;
+import com.catering.finance.model.entity.Invoice;
+import com.catering.finance.model.entity.Payment;
+import com.catering.finance.model.entity.PaymentType;
+import com.catering.finance.model.entity.PreInvoice;
+import com.catering.finance.model.entity.PreInvoiceItem;
+import com.catering.finance.model.entity.ItemType;
 import com.catering.finance.repository.InvoiceRepository;
 import com.catering.finance.repository.PaymentRepository;
 import com.catering.finance.repository.PaymentTypeRepository;

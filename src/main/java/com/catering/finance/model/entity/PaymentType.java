@@ -1,4 +1,4 @@
-package com.catering.finance.model;
+package com.catering.finance.model.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
