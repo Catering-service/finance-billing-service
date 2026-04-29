@@ -100,7 +100,7 @@ public class PreInvoiceItem {
         this.id = id;
     }
 
-    public void setPre_invoice(PreInvoice pre_invoice) {
+    public void setPreInvoice(PreInvoice pre_invoice) {
         this.pre_invoice = pre_invoice;
     }
 
@@ -108,7 +108,7 @@ public class PreInvoiceItem {
         this.description = description;
     }
 
-    public void setItem_type(ItemType item_type) {
+    public void setItemType(ItemType item_type) {
         this.item_type = item_type;
     }
 

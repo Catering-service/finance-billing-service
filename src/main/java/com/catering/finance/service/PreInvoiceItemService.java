@@ -1,0 +1,89 @@
+package com.catering.finance.service;
+
+import com.catering.finance.exception.ResourceNotFoundException;
+import com.catering.finance.mapper.PreInvoiceItemMapper;
+import com.catering.finance.model.dto.PreInvoiceItemRequestDTO;
+import com.catering.finance.model.dto.PreInvoiceItemResponseDTO;
+import com.catering.finance.model.entity.ItemType;
+import com.catering.finance.model.entity.PreInvoice;
+import com.catering.finance.model.entity.PreInvoiceItem;
+import com.catering.finance.repository.ItemTypeRepository;
+import com.catering.finance.repository.PreInvoiceItemRepository;
+import com.catering.finance.repository.PreInvoiceRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class PreInvoiceItemService {
+
+    private final PreInvoiceItemRepository preInvoiceItemRepository;
+    private final PreInvoiceRepository preInvoiceRepository;
+    private final ItemTypeRepository itemTypeRepository;
+    private final PreInvoiceItemMapper preInvoiceItemMapper;
+
+    public PreInvoiceItemService(PreInvoiceItemRepository preInvoiceItemRepository,
+                                 PreInvoiceItemMapper preInvoiceItemMapper,
+                                 PreInvoiceRepository preInvoiceRepository,
+                                 ItemTypeRepository itemTypeRepository){
+        this.preInvoiceItemRepository = preInvoiceItemRepository;
+        this.preInvoiceItemMapper = preInvoiceItemMapper;
+        this.preInvoiceRepository = preInvoiceRepository;
+        this.itemTypeRepository = itemTypeRepository;
+    }
+
+    public List<PreInvoiceItemResponseDTO> getAllPreInvoiceItems(){
+        return preInvoiceItemRepository.findAll().stream()
+                .map(preInvoiceItemMapper::toResponseDTO)
+                .toList();
+    }
+
+    public PreInvoiceItemResponseDTO getPreInvoiceItemById(Integer id){
+        return preInvoiceItemRepository.findById(id)
+                .map(preInvoiceItemMapper::toResponseDTO)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Invoice not found with id: " + id));
+    }
+
+    @Transactional
+    public PreInvoiceItemResponseDTO createPreInvoiceItem(PreInvoiceItemRequestDTO dto) {
+
+        PreInvoiceItem entity = preInvoiceItemMapper.toEntity(dto);
+
+        PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPre_invoice_id())
+                .orElseThrow(() -> new ResourceNotFoundException("PreInvoice not found"));
+
+        ItemType itemType = itemTypeRepository.findById(dto.getItem_type_id())
+                .orElseThrow(() -> new ResourceNotFoundException("ItemType not found"));
+
+        entity.setPreInvoice(preInvoice);
+        entity.setItemType(itemType);
+
+        PreInvoiceItem saved = preInvoiceItemRepository.save(entity);
+
+        return preInvoiceItemMapper.toResponseDTO(saved);
+    }
+
+    @Transactional
+    public PreInvoiceItemResponseDTO updatePreInvoiceItem(Integer id, PreInvoiceItemRequestDTO dto) {
+
+        PreInvoiceItem existing = preInvoiceItemRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Cannot update. Preinvoice item not found with id: " + id));
+
+        preInvoiceItemMapper.updateEntityFromDto(dto, existing);
+
+        return preInvoiceItemMapper.toResponseDTO(existing);
+    }
+
+    @Transactional
+    public void deletePreInvoiceItem(Integer id) {
+        PreInvoiceItem existing = preInvoiceItemRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Cannot delete. Preinvoice item not found with id: " + id));
+
+        preInvoiceItemRepository.delete(existing);
+    }
+
+}
