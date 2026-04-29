@@ -1,0 +1,100 @@
+package com.catering.finance.service;
+
+import com.catering.finance.exception.ResourceNotFoundException;
+import com.catering.finance.mapper.PaymentMapper;
+import com.catering.finance.model.dto.PaymentRequestDTO;
+import com.catering.finance.model.dto.PaymentResponseDTO;
+import com.catering.finance.model.entity.Invoice;
+import com.catering.finance.model.entity.Payment;
+import com.catering.finance.model.entity.PaymentType;
+import com.catering.finance.model.entity.PreInvoice;
+import com.catering.finance.repository.InvoiceRepository;
+import com.catering.finance.repository.PaymentRepository;
+import com.catering.finance.repository.PaymentTypeRepository;
+import com.catering.finance.repository.PreInvoiceRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class PaymentService {
+
+    private final PaymentRepository paymentRepository;
+    private final PreInvoiceRepository preInvoiceRepository;
+    private final PaymentTypeRepository  paymentTypeRepository;
+    private final InvoiceRepository invoiceRepository;
+
+    private final PaymentMapper paymentMapper;
+
+    public PaymentService(PaymentRepository paymentRepository,
+                          PaymentMapper paymentMapper,
+                          PreInvoiceRepository preInvoiceRepository,
+                          PaymentTypeRepository paymentTypeRepository,
+                          InvoiceRepository invoiceRepository){
+        this.paymentRepository = paymentRepository;
+        this.paymentMapper = paymentMapper;
+        this.preInvoiceRepository = preInvoiceRepository;
+        this.paymentTypeRepository = paymentTypeRepository;
+        this.invoiceRepository = invoiceRepository;
+    }
+
+    public List<PaymentResponseDTO> getAllPayments(){
+        return paymentRepository.findAll().stream()
+                .map(paymentMapper::toResponseDTO)
+                .toList();
+    }
+
+    public PaymentResponseDTO getPaymentById(Integer id){
+        return paymentRepository.findById(id)
+                .map(paymentMapper::toResponseDTO)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Payment not found with id: " + id));
+    }
+
+    @Transactional
+    public PaymentResponseDTO createPayment(PaymentRequestDTO dto) {
+
+        Payment entity = paymentMapper.toEntity(dto);
+
+        PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPreInvoiceId())
+                .orElseThrow(() -> new ResourceNotFoundException("PreInvoice not found"));
+
+        PaymentType paymentType = paymentTypeRepository.findById(dto.getPaymentTypeId())
+                .orElseThrow(() -> new ResourceNotFoundException("PaymentType not found"));
+
+        entity.setPreInvoice(preInvoice);
+        entity.setPaymentType(paymentType);
+
+        if (dto.getInvoiceId() != null) {
+            Invoice invoice = invoiceRepository.findById(dto.getInvoiceId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Invoice not found"));
+            entity.setInvoice(invoice);
+        }
+
+        Payment saved = paymentRepository.save(entity);
+        return paymentMapper.toResponseDTO(saved);
+    }
+
+    @Transactional
+    public PaymentResponseDTO updatePayment(Integer id, PaymentRequestDTO dto) {
+
+        Payment existing = paymentRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Cannot update. Payment not found with id: " + id));
+
+        paymentMapper.updateEntityFromDto(dto, existing);
+
+        return paymentMapper.toResponseDTO(existing);
+    }
+
+    @Transactional
+    public void deletePayment(Integer id) {
+        Payment existing = paymentRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Cannot delete. Payment not found with id: " + id));
+
+        paymentRepository.delete(existing);
+    }
+
+}
