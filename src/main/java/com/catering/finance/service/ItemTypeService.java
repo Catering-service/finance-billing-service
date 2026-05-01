@@ -33,7 +33,7 @@ public class ItemTypeService {
         return itemTypeRepository.findById(id)
                 .map(itemTypeMapper::toResponseDTO)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Invoice not found with id: " + id));
+                        new ResourceNotFoundException("Item type not found with id: " + id));
     }
 
     @Transactional
