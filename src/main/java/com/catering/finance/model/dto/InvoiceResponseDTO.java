@@ -9,6 +9,15 @@ public class InvoiceResponseDTO {
     private LocalDateTime issueDate;
     private LocalDateTime paymentDue;
 
+    public InvoiceResponseDTO(){}
+
+    public InvoiceResponseDTO(Integer id, String invoiceNumber, LocalDateTime issueDate, LocalDateTime paymentDue){
+        this.id = id;
+        this.invoiceNumber = invoiceNumber;
+        this.issueDate = issueDate;
+        this.paymentDue = paymentDue;
+    }
+
     // get & set
 
 

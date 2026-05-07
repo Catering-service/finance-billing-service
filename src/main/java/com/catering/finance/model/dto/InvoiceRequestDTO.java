@@ -17,6 +17,14 @@ public class InvoiceRequestDTO {
     @Future
     private LocalDateTime paymentDue;
 
+    public InvoiceRequestDTO(){}
+
+    public InvoiceRequestDTO(String invoiceNumber, LocalDateTime issueDate, LocalDateTime paymentDue){
+        this.invoiceNumber = invoiceNumber;
+        this.issueDate = issueDate;
+        this.paymentDue = paymentDue;
+    }
+
 
     // get & set
 
