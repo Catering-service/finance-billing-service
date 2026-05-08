@@ -1,5 +1,8 @@
 package com.catering.finance.model.dto;
 
+import com.catering.finance.model.entity.Invoice;
+import com.catering.finance.model.entity.PaymentType;
+import com.catering.finance.model.entity.PreInvoice;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
@@ -30,7 +33,19 @@ public class PaymentRequestDTO {
 
     private Integer invoiceId;
 
+    public PaymentRequestDTO(){}
 
+    public PaymentRequestDTO( Integer preInvoiceId, Integer paymentTypeId, String paymentE,
+                              LocalDateTime date, BigDecimal price, Boolean paid, Integer invoiceId){
+        this.preInvoiceId = preInvoiceId;
+        this.paymentTypeId = paymentTypeId;
+        this.paymentExecutor = paymentE;
+        this.date = date;
+        this.price = price;
+        this.paid = paid;
+        this.invoiceId = invoiceId;
+
+    }
     // get & set
 
     public Integer getPreInvoiceId(){

@@ -4,6 +4,7 @@ import com.catering.finance.model.entity.Invoice;
 import com.catering.finance.model.entity.PaymentType;
 import com.catering.finance.model.entity.PreInvoice;
 import jakarta.validation.constraints.*;
+import org.springframework.cglib.core.Local;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -25,6 +26,21 @@ public class PaymentResponseDTO {
     private Boolean paid;
 
     private Invoice invoice;
+
+    public PaymentResponseDTO(){}
+
+    public PaymentResponseDTO(Integer id, PreInvoice preInvoice, PaymentType paymentType, String paymentE,
+                              LocalDateTime date, BigDecimal price, Boolean paid, Invoice invoice){
+        this.id = id;
+        this.preInvoice = preInvoice;
+        this.paymentType = paymentType;
+        this.paymentExecutor = paymentE;
+        this.date = date;
+        this.price = price;
+        this.paid = paid;
+        this.invoice = invoice;
+
+    }
 
     // get & set
 
