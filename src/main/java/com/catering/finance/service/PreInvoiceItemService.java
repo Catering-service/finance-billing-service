@@ -43,7 +43,7 @@ public class PreInvoiceItemService {
         return preInvoiceItemRepository.findById(id)
                 .map(preInvoiceItemMapper::toResponseDTO)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Invoice not found with id: " + id));
+                        new ResourceNotFoundException("PreInvoice item not found with id: " + id));
     }
 
     @Transactional
@@ -52,7 +52,7 @@ public class PreInvoiceItemService {
         PreInvoiceItem entity = preInvoiceItemMapper.toEntity(dto);
 
         PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPre_invoice_id())
-                .orElseThrow(() -> new ResourceNotFoundException("PreInvoice not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("PreInvoice item not found"));
 
         ItemType itemType = itemTypeRepository.findById(dto.getItem_type_id())
                 .orElseThrow(() -> new ResourceNotFoundException("ItemType not found"));
@@ -70,7 +70,7 @@ public class PreInvoiceItemService {
 
         PreInvoiceItem existing = preInvoiceItemRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Cannot update. Preinvoice item not found with id: " + id));
+                        new ResourceNotFoundException("Cannot update. PreInvoice item not found with id: " + id));
 
         preInvoiceItemMapper.updateEntityFromDto(dto, existing);
 
@@ -81,7 +81,7 @@ public class PreInvoiceItemService {
     public void deletePreInvoiceItem(Integer id) {
         PreInvoiceItem existing = preInvoiceItemRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Cannot delete. Preinvoice item not found with id: " + id));
+                        new ResourceNotFoundException("Cannot delete. PreInvoice item not found with id: " + id));
 
         preInvoiceItemRepository.delete(existing);
     }

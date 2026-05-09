@@ -22,6 +22,19 @@ public class PreInvoiceItemResponseDTO {
 
     private BigDecimal total_amount;
 
+    public PreInvoiceItemResponseDTO(){}
+
+    public PreInvoiceItemResponseDTO(Integer id, PreInvoice preInvoice, String description, ItemType item_type,
+                                     Integer quantity, BigDecimal unit_price, BigDecimal total_amount){
+        this.id = id;
+        this.pre_invoice = preInvoice;
+        this.description = description;
+        this.item_type = item_type;
+        this.quantity = quantity;
+        this.unit_price = unit_price;
+        this.total_amount = total_amount;
+    }
+
 
     // Get
 
