@@ -6,6 +6,12 @@ public class PaymentTypeResponseDTO {
 
     private String paymentType;
 
+    public PaymentTypeResponseDTO(){}
+
+    public PaymentTypeResponseDTO(Integer id, String paymentType){
+        this.id = id;
+        this.paymentType = paymentType;
+    }
 
     // Get
 

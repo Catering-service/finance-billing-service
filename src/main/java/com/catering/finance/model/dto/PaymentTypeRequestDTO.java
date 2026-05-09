@@ -10,6 +10,11 @@ public class PaymentTypeRequestDTO {
     @Size(max = 50, message = "Payment type be less than 50 characters")
     private String paymentType;
 
+    public PaymentTypeRequestDTO(){}
+
+    public PaymentTypeRequestDTO(String paymentType){
+        this.paymentType = paymentType;
+    }
 
     // Get
 
