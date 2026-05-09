@@ -9,6 +9,12 @@ public class ItemTypeRequestDTO {
     @Size(max = 50, message = "Name must be less than 50 characters")
     private String name;
 
+    public ItemTypeRequestDTO(){}
+
+    public ItemTypeRequestDTO(String name){
+        this.name = name;
+    }
+
     // Get
 
     public String getName() {

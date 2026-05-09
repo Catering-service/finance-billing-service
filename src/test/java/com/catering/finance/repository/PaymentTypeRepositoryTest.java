@@ -1,13 +1,10 @@
 package com.catering.finance.repository;
 
 import com.catering.finance.BaseIntegrationTest;
-import com.catering.finance.model.entity.Invoice;
 import com.catering.finance.model.entity.PaymentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-
-import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -68,4 +65,4 @@ class PaymentTypeRepositoryTest extends BaseIntegrationTest {
                 "N+1 problem detected! Expected 1 query but found: " + queryCount
         );
     }
-    }
+}
