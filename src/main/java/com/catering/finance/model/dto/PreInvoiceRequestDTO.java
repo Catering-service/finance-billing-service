@@ -26,6 +26,19 @@ public class PreInvoiceRequestDTO {
     @Pattern(regexp = "PENDING|PAID|CANCELLED")
     private String status;
 
+
+    public PreInvoiceRequestDTO(){}
+
+    public PreInvoiceRequestDTO(Integer eventId, String preInvoiceNumber, LocalDateTime issueDate,
+                                LocalDateTime validUntil, BigDecimal totalPrice, String status){
+        this.eventId = eventId;
+        this.preInvoiceNumber = preInvoiceNumber;
+        this.issueDate = issueDate;
+        this.validUntil = validUntil;
+        this.totalPrice = totalPrice;
+        this.status = status;
+    }
+
     //get & set
 
     public Integer getEventId() {

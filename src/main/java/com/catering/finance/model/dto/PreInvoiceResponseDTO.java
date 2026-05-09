@@ -12,6 +12,20 @@ public class PreInvoiceResponseDTO {
     private BigDecimal totalPrice;
     private String status;
 
+
+    public PreInvoiceResponseDTO(){}
+
+    public PreInvoiceResponseDTO(Integer id, Integer eventId, String preInvoiceNumber, LocalDateTime issueDate,
+                                 LocalDateTime validUntil, BigDecimal totalPrice, String status){
+        this.id = id;
+        this.eventId = eventId;
+        this.preInvoiceNumber = preInvoiceNumber;
+        this.issueDate = issueDate;
+        this.validUntil = validUntil;
+        this.totalPrice = totalPrice;
+        this.status = status;
+    }
+
     // get & set
 
     public Integer getId() {
