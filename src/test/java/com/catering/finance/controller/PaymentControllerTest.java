@@ -1,6 +1,7 @@
 package com.catering.finance.controller;
 
 import com.catering.finance.exception.ResourceNotFoundException;
+import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PaymentRequestDTO;
 import com.catering.finance.model.dto.PaymentResponseDTO;
 import com.catering.finance.model.entity.Invoice;
@@ -11,6 +12,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -19,7 +22,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -54,13 +58,20 @@ class PaymentControllerTest {
                 new Invoice()
         );
 
-        when(paymentService.getAllPayments())
-                .thenReturn(List.of(dto));
+        Page<PaymentResponseDTO> page =
+                new PageImpl<>(List.of(dto));
+
+        when(paymentService.getAllPayments(
+                anyInt(),
+                anyInt(),
+                anyString(),
+                anyString()
+        )).thenReturn(page);
 
         // WHEN & THEN
         mockMvc.perform(get("/api/payments"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(40));
+                .andExpect(jsonPath("$.content[0].id").value(40));
     }
 
     @Test

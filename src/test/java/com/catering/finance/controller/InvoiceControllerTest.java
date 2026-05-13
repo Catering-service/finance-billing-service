@@ -12,6 +12,9 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import static org.mockito.ArgumentMatchers.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -36,7 +39,7 @@ class InvoiceControllerTest {
     private InvoiceService invoiceService;
 
     @Test
-    void getAll_ShouldReturnList() throws Exception {
+    void getAll_ShouldReturnPage() throws Exception {
 
         // GIVEN
         InvoiceResponseDTO dto = new InvoiceResponseDTO(
@@ -46,13 +49,20 @@ class InvoiceControllerTest {
                 LocalDateTime.now().plusDays(10)
         );
 
-        when(invoiceService.getAllInvoices())
-                .thenReturn(List.of(dto));
+        Page<InvoiceResponseDTO> page =
+                new PageImpl<>(List.of(dto));
+
+        when(invoiceService.getAllInvoices(
+                anyInt(),
+                anyInt(),
+                anyString(),
+                anyString()
+        )).thenReturn(page);
 
         // WHEN & THEN
         mockMvc.perform(get("/api/invoices"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(30));
+                .andExpect(jsonPath("$.content[0].id").value(30));
     }
 
     @Test

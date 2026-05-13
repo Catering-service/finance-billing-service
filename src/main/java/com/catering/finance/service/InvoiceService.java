@@ -6,6 +6,10 @@ import com.catering.finance.model.dto.InvoiceRequestDTO;
 import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.entity.Invoice;
 import com.catering.finance.repository.InvoiceRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,10 +27,21 @@ public class InvoiceService {
         this.invoiceMapper = invoiceMapper;
     }
 
-    public List<InvoiceResponseDTO> getAllInvoices(){
-        return invoiceRepository.findAll().stream()
-                .map(invoiceMapper::toResponseDTO)
-                .toList();
+    public Page<InvoiceResponseDTO> getAllInvoices(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return invoiceRepository.findAll(pageable)
+                .map(invoiceMapper::toResponseDTO);
     }
 
     public InvoiceResponseDTO getInvoiceById(Integer id){

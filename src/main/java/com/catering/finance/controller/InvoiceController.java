@@ -4,10 +4,9 @@ import com.catering.finance.model.dto.InvoiceRequestDTO;
 import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.service.InvoiceService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/invoices")
@@ -18,10 +17,21 @@ public class InvoiceController {
         this.invoiceService = invoiceService;
     }
 
-    // GET ALL
+    // GET ALL WITH PAGINATION
     @GetMapping
-    public List<InvoiceResponseDTO> getAll(){
-        return invoiceService.getAllInvoices();
+    public Page<InvoiceResponseDTO> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction
+    ) {
+
+        return invoiceService.getAllInvoices(
+                page,
+                size,
+                sortBy,
+                direction
+        );
     }
 
 

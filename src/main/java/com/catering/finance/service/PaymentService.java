@@ -2,6 +2,7 @@ package com.catering.finance.service;
 
 import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.PaymentMapper;
+import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PaymentRequestDTO;
 import com.catering.finance.model.dto.PaymentResponseDTO;
 import com.catering.finance.model.entity.Invoice;
@@ -12,6 +13,10 @@ import com.catering.finance.repository.InvoiceRepository;
 import com.catering.finance.repository.PaymentRepository;
 import com.catering.finance.repository.PaymentTypeRepository;
 import com.catering.finance.repository.PreInvoiceRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,10 +44,21 @@ public class PaymentService {
         this.invoiceRepository = invoiceRepository;
     }
 
-    public List<PaymentResponseDTO> getAllPayments(){
-        return paymentRepository.findAll().stream()
-                .map(paymentMapper::toResponseDTO)
-                .toList();
+    public Page<PaymentResponseDTO> getAllPayments(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return paymentRepository.findAll(pageable)
+                .map(paymentMapper::toResponseDTO);
     }
 
     public PaymentResponseDTO getPaymentById(Integer id){

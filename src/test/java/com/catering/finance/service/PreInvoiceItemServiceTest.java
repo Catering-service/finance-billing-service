@@ -1,10 +1,7 @@
 package com.catering.finance.service;
 
 import com.catering.finance.exception.ResourceNotFoundException;
-import com.catering.finance.mapper.PaymentMapper;
 import com.catering.finance.mapper.PreInvoiceItemMapper;
-import com.catering.finance.model.dto.PaymentRequestDTO;
-import com.catering.finance.model.dto.PaymentResponseDTO;
 import com.catering.finance.model.dto.PreInvoiceItemRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceItemResponseDTO;
 import com.catering.finance.model.entity.*;
@@ -14,9 +11,11 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -91,21 +90,43 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void getAllPayments_ShouldReturnMappedList() {
+    void getAll_ShouldReturnPage() {
 
-        when(preInvoiceItemRepository.findAll()).thenReturn(List.of(preInvoiceItem));
-        when(preInvoiceItemMapper.toResponseDTO(preInvoiceItem)).thenReturn(responseDTO);
+        // GIVEN
+        PreInvoiceItem preInvoiceItem2 = new PreInvoiceItem();
+        preInvoiceItem2.setId(2);
 
-        List<PreInvoiceItemResponseDTO> result = preInvoiceItemService.getAllPreInvoiceItems();
+        List<PreInvoiceItem> preInvoiceItems = List.of(preInvoiceItem, preInvoiceItem2);
 
-        assertEquals(1, result.size());
+        when(preInvoiceItemRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(preInvoiceItems));
 
-        verify(preInvoiceItemRepository).findAll();
-        verify(preInvoiceItemMapper).toResponseDTO(preInvoiceItem);
+        when(preInvoiceItemMapper.toResponseDTO(preInvoiceItem))
+                .thenReturn(responseDTO);
+
+        when(preInvoiceItemMapper.toResponseDTO(preInvoiceItem2))
+                .thenReturn(new PreInvoiceItemResponseDTO(
+                        3,
+                        new PreInvoice(),
+                        "Description",
+                        new ItemType(),
+                        12,
+                        new BigDecimal("1000"),
+                        new BigDecimal("12000")
+                ));
+
+        // WHEN
+        Page<PreInvoiceItemResponseDTO> result =
+                preInvoiceItemService.getAllPreInvoiceItems(0, 10, "id", "ASC");
+
+        // THEN
+        assertEquals(2, result.getContent().size());
+
+        verify(preInvoiceItemRepository).findAll(any(Pageable.class));
     }
 
     @Test
-    void getPaymentById_ShouldReturnDTO() {
+    void getPreInvoiceItemById_ShouldReturnDTO() {
 
         when(preInvoiceItemRepository.findById(1))
                 .thenReturn(Optional.of(preInvoiceItem));
@@ -122,7 +143,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void getPaymentById_WhenMissing_ShouldThrowException() {
+    void getPreInvoiceItemById_WhenMissing_ShouldThrowException() {
 
         when(preInvoiceItemRepository.findById(1))
                 .thenReturn(Optional.empty());
@@ -138,7 +159,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void createPayment_ShouldCreateAndReturnDTO() {
+    void createPreInvoiceItem_ShouldCreateAndReturnDTO() {
 
         when(preInvoiceItemMapper.toEntity(requestDTO))
                 .thenReturn(preInvoiceItem);
@@ -168,7 +189,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void createPayment_WhenPreInvoiceMissing_ShouldThrowException() {
+    void createPreInvoiceItem_WhenPreInvoiceMissing_ShouldThrowException() {
 
         when(preInvoiceItemMapper.toEntity(requestDTO))
                 .thenReturn(preInvoiceItem);
@@ -186,7 +207,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void updatePayment_ShouldUpdateEntity() {
+    void updatePreInvoiceItem_ShouldUpdateEntity() {
 
         when(preInvoiceItemRepository.findById(1))
                 .thenReturn(Optional.of(preInvoiceItem));
@@ -207,7 +228,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void updatePayment_WhenMissing_ShouldThrowException() {
+    void updatePreInvoiceItem_WhenMissing_ShouldThrowException() {
 
         when(preInvoiceItemRepository.findById(99))
                 .thenReturn(Optional.empty());
@@ -226,7 +247,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void deletePayment_ShouldDeleteEntity() {
+    void deletePreInvoiceItem_ShouldDeleteEntity() {
 
         when(preInvoiceItemRepository.findById(1))
                 .thenReturn(Optional.of(preInvoiceItem));
@@ -237,7 +258,7 @@ public class PreInvoiceItemServiceTest {
     }
 
     @Test
-    void deletePayment_WhenMissing_ShouldThrowException() {
+    void deletePreInvoiceItem_WhenMissing_ShouldThrowException() {
 
         when(preInvoiceItemRepository.findById(1))
                 .thenReturn(Optional.empty());

@@ -5,16 +5,22 @@ import com.catering.finance.model.entity.Invoice;
 import com.catering.finance.model.entity.Payment;
 import com.catering.finance.model.entity.PaymentType;
 import com.catering.finance.model.entity.PreInvoice;
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
+@Transactional
 class PaymentRepositoryTest extends BaseIntegrationTest {
 
     @Autowired
@@ -29,29 +35,46 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
     @Autowired
     private InvoiceRepository invoiceRepository;
 
+    @Autowired
+    private EntityManager entityManager;
+
+    private PreInvoice preInvoice;
+    private PaymentType paymentType;
+    private Invoice invoice;
+
     @BeforeEach
     void setUp() {
         getHibernateStatistics().clear();
         getHibernateStatistics().setStatisticsEnabled(true);
+
+        preInvoice = preInvoiceRepository.save(
+                new PreInvoice(
+                        1,
+                        "INV-001",
+                        LocalDateTime.now().plusDays(1),
+                        LocalDateTime.now().plusDays(10),
+                        new BigDecimal("1000.00"),
+                        "PENDING"
+                )
+        );
+
+        paymentType = paymentTypeRepository.save(
+                new PaymentType("payment type")
+        );
+
+        invoice = invoiceRepository.save(
+                new Invoice(
+                        "INV-001",
+                        LocalDateTime.now().plusDays(1),
+                        LocalDateTime.now().plusDays(10)
+                )
+        );
     }
 
     @Test
-    void findAll_ShouldExecuteExactlyOneQuery() {
+    void findAll_ShouldExecuteExactlyTwoQueries() {
 
         // GIVEN
-
-        PreInvoice preInvoice =
-                preInvoiceRepository.save(new PreInvoice(1, "INV-001",LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10), new BigDecimal("1000.00"), "PENDING"));
-
-        PaymentType paymentType =
-                paymentTypeRepository.save(new PaymentType("payment type"));
-
-        Invoice invoice =
-                invoiceRepository.save(new Invoice("INV-001",
-                        LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10)));
-
         paymentRepository.save(new Payment(
                 preInvoice,
                 paymentType,
@@ -62,21 +85,43 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 invoice
         ));
 
+        paymentRepository.save(new Payment(
+                preInvoice,
+                paymentType,
+                "Executor 2",
+                LocalDateTime.now().minusDays(5),
+                new BigDecimal("200000.00"),
+                true,
+                invoice
+        ));
 
+        entityManager.flush();
+        entityManager.clear();
 
         getHibernateStatistics().clear();
 
         // WHEN
-        paymentRepository.findAll();
+        Page<Payment> paymentPage =
+                paymentRepository.findAll(PageRequest.of(0, 10));
+
+        for (Payment payment : paymentPage.getContent()) {
+
+            assertNotNull(payment.getPreInvoice().getPreInvoiceNumber());
+            assertNotNull(payment.getPaymentType().getPaymentType());
+
+            if (payment.getInvoice() != null) {
+                assertNotNull(payment.getInvoice().getInvoiceNumber());
+            }
+        }
 
         // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();
 
         assertEquals(
-                1,
+                2,
                 queryCount,
-                "N+1 problem detected! Expected 1 query but found: " + queryCount
+                "N+1 detected! Expected 2 queries but found: " + queryCount
         );
     }
 
@@ -84,21 +129,7 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
     void findById_ShouldExecuteExactlyOneQuery() {
 
         // GIVEN
-
-        PreInvoice preInvoice =
-                preInvoiceRepository.save(new PreInvoice(1, "INV-001",LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10), new BigDecimal("1000.00"), "PENDING"));
-
-        PaymentType paymentType =
-                paymentTypeRepository.save(new PaymentType("payment type"));
-
-        Invoice invoice =
-                invoiceRepository.save(new Invoice("INV-001",
-                        LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10)));
-
-
-        Payment payment = paymentRepository.save(
+        Payment savedPayment = paymentRepository.save(
                 new Payment(
                         preInvoice,
                         paymentType,
@@ -107,12 +138,25 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                         new BigDecimal("100000.00"),
                         true,
                         invoice
-        ));
+                )
+        );
+
+        entityManager.flush();
+        entityManager.clear();
 
         getHibernateStatistics().clear();
 
         // WHEN
-        paymentRepository.findById(payment.getId());
+        Payment payment =
+                paymentRepository.findById(savedPayment.getId())
+                        .orElseThrow();
+
+        assertNotNull(payment.getPreInvoice().getPreInvoiceNumber());
+        assertNotNull(payment.getPaymentType().getPaymentType());
+
+        if (payment.getInvoice() != null) {
+            assertNotNull(payment.getInvoice().getInvoiceNumber());
+        }
 
         // THEN
         long queryCount =
@@ -121,7 +165,7 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
         assertEquals(
                 1,
                 queryCount,
-                "N+1 problem detected! Expected 1 query but found: " + queryCount
+                "N+1 detected! Expected 1 query but found: " + queryCount
         );
     }
 }

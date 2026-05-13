@@ -17,6 +17,9 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -104,17 +107,40 @@ public class PaymentServiceTest {
     }
 
     @Test
-    void getAllPayments_ShouldReturnMappedList() {
+    void getAll_ShouldReturnPage() {
 
-        when(paymentRepository.findAll()).thenReturn(List.of(payment));
-        when(paymentMapper.toResponseDTO(payment)).thenReturn(responseDTO);
+        // GIVEN
+        Payment payment2 = new Payment();
+        payment2.setId(2);
 
-        List<PaymentResponseDTO> result = paymentService.getAllPayments();
+        List<Payment> payments = List.of(payment, payment2);
 
-        assertEquals(1, result.size());
+        when(paymentRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(payments));
 
-        verify(paymentRepository).findAll();
-        verify(paymentMapper).toResponseDTO(payment);
+        when(paymentMapper.toResponseDTO(payment))
+                .thenReturn(responseDTO);
+
+        when(paymentMapper.toResponseDTO(payment2))
+                .thenReturn(new PaymentResponseDTO(
+                        3,
+                        preInvoice,
+                        paymentType,
+                        "Executor 1",
+                        LocalDateTime.now(),
+                        new BigDecimal("1000.00"),
+                        true,
+                        invoice
+                ));
+
+        // WHEN
+        Page<PaymentResponseDTO> result =
+                paymentService.getAllPayments(0, 10, "id", "ASC");
+
+        // THEN
+        assertEquals(2, result.getContent().size());
+
+        verify(paymentRepository).findAll(any(Pageable.class));
     }
 
     @Test

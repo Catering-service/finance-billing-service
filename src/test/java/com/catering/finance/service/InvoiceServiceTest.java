@@ -13,6 +13,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -66,22 +69,36 @@ class InvoiceServiceTest {
     }
 
     @Test
-    void getAll_ShouldReturnList() {
+    void getAll_ShouldReturnPage() {
 
         // GIVEN
-        List<Invoice> invoices = List.of(invoice);
+        Invoice invoice2 = new Invoice();
+        invoice2.setId(2);
 
-        when(invoiceRepository.findAll()).thenReturn(invoices);
-        when(invoiceMapper.toResponseDTO(invoice)).thenReturn(responseDTO);
+        List<Invoice> invoices = List.of(invoice, invoice2);
+
+        when(invoiceRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(invoices));
+
+        when(invoiceMapper.toResponseDTO(invoice))
+                .thenReturn(responseDTO);
+
+        when(invoiceMapper.toResponseDTO(invoice2))
+                .thenReturn(new InvoiceResponseDTO(
+                        31,
+                        "INV-2026-002",
+                        LocalDateTime.now(),
+                        LocalDateTime.now()
+                ));
 
         // WHEN
-        List<InvoiceResponseDTO> result = invoiceService.getAllInvoices();
+        Page<InvoiceResponseDTO> result =
+                invoiceService.getAllInvoices(0, 10, "id", "ASC");
 
         // THEN
-        assertFalse(result.isEmpty());
-        assertEquals(1, result.size());
+        assertEquals(2, result.getContent().size());
 
-        verify(invoiceRepository).findAll();
+        verify(invoiceRepository).findAll(any(Pageable.class));
     }
 
     @Test

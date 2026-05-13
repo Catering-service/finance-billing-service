@@ -2,6 +2,7 @@ package com.catering.finance.service;
 
 import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.PreInvoiceItemMapper;
+import com.catering.finance.model.dto.PaymentResponseDTO;
 import com.catering.finance.model.dto.PreInvoiceItemRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceItemResponseDTO;
 import com.catering.finance.model.entity.ItemType;
@@ -10,6 +11,10 @@ import com.catering.finance.model.entity.PreInvoiceItem;
 import com.catering.finance.repository.ItemTypeRepository;
 import com.catering.finance.repository.PreInvoiceItemRepository;
 import com.catering.finance.repository.PreInvoiceRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,10 +38,21 @@ public class PreInvoiceItemService {
         this.itemTypeRepository = itemTypeRepository;
     }
 
-    public List<PreInvoiceItemResponseDTO> getAllPreInvoiceItems(){
-        return preInvoiceItemRepository.findAll().stream()
-                .map(preInvoiceItemMapper::toResponseDTO)
-                .toList();
+    public Page<PreInvoiceItemResponseDTO> getAllPreInvoiceItems(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return preInvoiceItemRepository.findAll(pageable)
+                .map(preInvoiceItemMapper::toResponseDTO);
     }
 
     public PreInvoiceItemResponseDTO getPreInvoiceItemById(Integer id){
