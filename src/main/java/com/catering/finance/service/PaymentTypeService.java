@@ -4,12 +4,15 @@ import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.PaymentTypeMapper;
 import com.catering.finance.model.dto.PaymentTypeRequestDTO;
 import com.catering.finance.model.dto.PaymentTypeResponseDTO;
+import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.model.entity.PaymentType;
 import com.catering.finance.repository.PaymentTypeRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 public class PaymentTypeService {
@@ -22,10 +25,21 @@ public class PaymentTypeService {
         this.paymentTypeMapper = paymentTypeMapper;
     }
 
-    public List<PaymentTypeResponseDTO> getAllPaymentTypes(){
-        return paymentTypeRepository.findAll().stream()
-                .map(paymentTypeMapper::toResponseDTO)
-                .toList();
+    public Page<PaymentTypeResponseDTO> getAllPaymentTypes(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return paymentTypeRepository.findAll(pageable)
+                .map(paymentTypeMapper::toResponseDTO);
     }
 
     public PaymentTypeResponseDTO getPaymentTypeById(Integer id){

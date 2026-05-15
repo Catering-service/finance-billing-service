@@ -1,6 +1,7 @@
 package com.catering.finance.controller;
 
 import com.catering.finance.exception.ResourceNotFoundException;
+import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PreInvoiceRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.service.PreInvoiceService;
@@ -8,6 +9,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -16,7 +19,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -37,7 +41,7 @@ class PreInvoiceControllerTest {
     private PreInvoiceService preInvoiceService;
 
     @Test
-    void getAll_ShouldReturnList() throws Exception {
+    void getAll_ShouldReturnPage() throws Exception {
 
         // GIVEN
         PreInvoiceResponseDTO dto = new PreInvoiceResponseDTO(
@@ -50,13 +54,20 @@ class PreInvoiceControllerTest {
                 "PENDING"
         );
 
-        when(preInvoiceService.getAllPreInvoices())
-                .thenReturn(List.of(dto));
+        Page<PreInvoiceResponseDTO> page =
+                new PageImpl<>(List.of(dto));
+
+        when(preInvoiceService.getAllPreInvoices(
+                anyInt(),
+                anyInt(),
+                anyString(),
+                anyString()
+        )).thenReturn(page);
 
         // WHEN & THEN
         mockMvc.perform(get("/api/preinvoices"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(30));
+                .andExpect(jsonPath("$.content[0].id").value(30));
     }
 
     @Test

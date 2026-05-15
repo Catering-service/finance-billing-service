@@ -8,13 +8,16 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -35,18 +38,25 @@ public class ItemTypeControllerTest {
     private ItemTypeService itemTypeService;
 
     @Test
-    void getAll_ShouldReturnList() throws Exception {
+    void getAll_ShouldReturnPage() throws Exception {
 
         // GIVEN
         ItemTypeResponseDTO dto = new ItemTypeResponseDTO(40, "New item type");
 
-        when(itemTypeService.getAllItemTypes())
-                .thenReturn(List.of(dto));
+        Page<ItemTypeResponseDTO> page =
+                new PageImpl<>(List.of(dto));
+
+        when(itemTypeService.getAllItemTypes(
+                anyInt(),
+                anyInt(),
+                anyString(),
+                anyString()
+        )).thenReturn(page);
 
         // WHEN & THEN
         mockMvc.perform(get("/api/item_type"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(40));
+                .andExpect(jsonPath("$.content[0].id").value(40));
     }
 
     @Test

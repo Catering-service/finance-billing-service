@@ -2,8 +2,10 @@ package com.catering.finance.service;
 
 import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.PreInvoiceMapper;
+import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PreInvoiceRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceResponseDTO;
+import com.catering.finance.model.entity.Invoice;
 import com.catering.finance.model.entity.PreInvoice;
 import com.catering.finance.repository.PreInvoiceRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,6 +14,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -74,22 +79,39 @@ public class PreInvoiceServiceTest {
     }
 
     @Test
-    void getAll_ShouldReturnList() {
+    void getAll_ShouldReturnPage() {
 
         // GIVEN
-        List<PreInvoice> preInvoices = List.of(preInvoice);
+        PreInvoice preInvoice2 = new PreInvoice();
+        preInvoice2.setId(2);
 
-        when(preInvoiceRepository.findAll()).thenReturn(preInvoices);
-        when(preInvoiceMapper.toResponseDTO(preInvoice)).thenReturn(responseDTO);
+        List<PreInvoice> preInvoices = List.of(preInvoice, preInvoice2);
+
+        when(preInvoiceRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(preInvoices));
+
+        when(preInvoiceMapper.toResponseDTO(preInvoice))
+                .thenReturn(responseDTO);
+
+        when(preInvoiceMapper.toResponseDTO(preInvoice2))
+                .thenReturn(new PreInvoiceResponseDTO(
+                        31,
+                        1,
+                        "PRE-5001",
+                        LocalDateTime.now().plusDays(1),
+                        LocalDateTime.now().plusDays(10),
+                        new BigDecimal("100000"),
+                        "PENDING"
+                ));
 
         // WHEN
-        List<PreInvoiceResponseDTO> result = preInvoiceService.getAllPreInvoices();
+        Page<PreInvoiceResponseDTO> result =
+                preInvoiceService.getAllPreInvoices(0, 10, "id", "ASC");
 
         // THEN
-        assertFalse(result.isEmpty());
-        assertEquals(1, result.size());
+        assertEquals(2, result.getContent().size());
 
-        verify(preInvoiceRepository).findAll();
+        verify(preInvoiceRepository).findAll(any(Pageable.class));
     }
 
     @Test

@@ -4,12 +4,15 @@ import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.ItemTypeMapper;
 import com.catering.finance.model.dto.ItemTypeRequestDTO;
 import com.catering.finance.model.dto.ItemTypeResponseDTO;
+import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.model.entity.ItemType;
 import com.catering.finance.repository.ItemTypeRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 public class ItemTypeService {
@@ -23,10 +26,21 @@ public class ItemTypeService {
         this.itemTypeMapper = itemTypeMapper;
     }
 
-    public List<ItemTypeResponseDTO> getAllItemTypes(){
-        return itemTypeRepository.findAll().stream()
-                .map(itemTypeMapper::toResponseDTO)
-                .toList();
+    public Page<ItemTypeResponseDTO> getAllItemTypes(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return itemTypeRepository.findAll(pageable)
+                .map(itemTypeMapper::toResponseDTO);
     }
 
     public ItemTypeResponseDTO getItemTypeById(Integer id){

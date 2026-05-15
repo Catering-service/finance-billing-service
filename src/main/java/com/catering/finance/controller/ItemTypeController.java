@@ -4,11 +4,9 @@ import com.catering.finance.model.dto.ItemTypeRequestDTO;
 import com.catering.finance.model.dto.ItemTypeResponseDTO;
 import com.catering.finance.service.ItemTypeService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-
 
 @RestController
 @RequestMapping("/api/item_type")
@@ -20,12 +18,22 @@ public class ItemTypeController {
         this.itemTypeService = itemTypeService;
     }
 
-    // GET ALL
+    // GET ALL WITH PAGINATION
     @GetMapping
-    public List<ItemTypeResponseDTO> getAll(){
-        return itemTypeService.getAllItemTypes();
-    }
+    public Page<ItemTypeResponseDTO> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction
+    ) {
 
+        return itemTypeService.getAllItemTypes(
+                page,
+                size,
+                sortBy,
+                direction
+        );
+    }
 
     // GET BY ID
     @GetMapping("/{id}")

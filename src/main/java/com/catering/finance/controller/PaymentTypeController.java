@@ -4,10 +4,9 @@ import com.catering.finance.model.dto.PaymentTypeRequestDTO;
 import com.catering.finance.model.dto.PaymentTypeResponseDTO;
 import com.catering.finance.service.PaymentTypeService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/payment_type")
@@ -18,12 +17,22 @@ public class PaymentTypeController {
         this.paymentTypeService = paymentTypeService;
     }
 
-    // GET ALL
+    // GET ALL WITH PAGINATION
     @GetMapping
-    public List<PaymentTypeResponseDTO> getAll(){
-        return paymentTypeService.getAllPaymentTypes();
-    }
+    public Page<PaymentTypeResponseDTO> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction
+    ) {
 
+        return paymentTypeService.getAllPaymentTypes(
+                page,
+                size,
+                sortBy,
+                direction
+        );
+    }
 
     // GET BY ID
     @GetMapping("/{id}")

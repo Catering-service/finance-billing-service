@@ -4,7 +4,9 @@ import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.ItemTypeMapper;
 import com.catering.finance.model.dto.ItemTypeRequestDTO;
 import com.catering.finance.model.dto.ItemTypeResponseDTO;
+import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.model.entity.ItemType;
+import com.catering.finance.model.entity.PreInvoice;
 import com.catering.finance.repository.ItemTypeRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,7 +14,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -52,22 +59,31 @@ class ItemTypeServiceTest {
     }
 
     @Test
-    void getAll_ShouldReturnList() {
+    void getAll_ShouldReturnPage() {
 
         // GIVEN
-        List<ItemType> itemTypes = List.of(itemType);
+        ItemType itemType2 = new ItemType();
+        itemType2.setId(2);
 
-        when(itemTypeRepository.findAll()).thenReturn(itemTypes);
-        when(itemTypeMapper.toResponseDTO(itemType)).thenReturn(responseDTO);
+        List<ItemType> itemTypes = List.of(itemType, itemType2);
+
+        when(itemTypeRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(itemTypes));
+
+        when(itemTypeMapper.toResponseDTO(itemType))
+                .thenReturn(responseDTO);
+
+        when(itemTypeMapper.toResponseDTO(itemType2))
+                .thenReturn(new ItemTypeResponseDTO(40, "New item type"));
 
         // WHEN
-        List<ItemTypeResponseDTO> result = itemTypeService.getAllItemTypes();
+        Page<ItemTypeResponseDTO> result =
+                itemTypeService.getAllItemTypes(0, 10, "id", "ASC");
 
         // THEN
-        assertFalse(result.isEmpty());
-        assertEquals(1, result.size());
+        assertEquals(2, result.getContent().size());
 
-        verify(itemTypeRepository).findAll();
+        verify(itemTypeRepository).findAll(any(Pageable.class));
     }
 
     @Test

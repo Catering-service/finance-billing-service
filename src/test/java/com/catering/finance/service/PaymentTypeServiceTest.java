@@ -12,6 +12,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -51,22 +54,31 @@ class PaymentTypeServiceTest {
     }
 
     @Test
-    void getAll_ShouldReturnList() {
+    void getAll_ShouldReturnPage() {
 
         // GIVEN
-        List<PaymentType> paymentTypes = List.of(paymentType);
+        PaymentType paymentType2 = new PaymentType();
+        paymentType2.setId(2);
 
-        when(paymentTypeRepository.findAll()).thenReturn(paymentTypes);
-        when(paymentTypeMapper.toResponseDTO(paymentType)).thenReturn(responseDTO);
+        List<PaymentType> paymentTypes = List.of(paymentType, paymentType2);
+
+        when(paymentTypeRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(paymentTypes));
+
+        when(paymentTypeMapper.toResponseDTO(paymentType))
+                .thenReturn(responseDTO);
+
+        when(paymentTypeMapper.toResponseDTO(paymentType2))
+                .thenReturn(new PaymentTypeResponseDTO(40, "New payment type"));
 
         // WHEN
-        List<PaymentTypeResponseDTO> result = paymentTypeService.getAllPaymentTypes();
+        Page<PaymentTypeResponseDTO> result =
+                paymentTypeService.getAllPaymentTypes(0, 10, "id", "ASC");
 
         // THEN
-        assertFalse(result.isEmpty());
-        assertEquals(1, result.size());
+        assertEquals(2, result.getContent().size());
 
-        verify(paymentTypeRepository).findAll();
+        verify(paymentTypeRepository).findAll(any(Pageable.class));
     }
 
     @Test

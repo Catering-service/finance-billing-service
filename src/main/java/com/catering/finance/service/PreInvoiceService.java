@@ -2,15 +2,17 @@ package com.catering.finance.service;
 
 import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.mapper.PreInvoiceMapper;
+import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PreInvoiceRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.model.entity.PreInvoice;
 import com.catering.finance.repository.PreInvoiceRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class PreInvoiceService {
@@ -24,10 +26,21 @@ public class PreInvoiceService {
         this.preInvoiceMapper = preInvoiceMapper;
     }
 
-    public List<PreInvoiceResponseDTO> getAllPreInvoices(){
-        return preInvoiceRepository.findAll().stream()
-                .map(preInvoiceMapper::toResponseDTO)
-                .toList();
+    public Page<PreInvoiceResponseDTO> getAllPreInvoices(
+            int page,
+            int size,
+            String sortBy,
+            String direction
+    ) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        return preInvoiceRepository.findAll(pageable)
+                .map(preInvoiceMapper::toResponseDTO);
     }
 
     public PreInvoiceResponseDTO getPreInvoiceById(Integer id){

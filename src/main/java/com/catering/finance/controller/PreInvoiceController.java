@@ -4,10 +4,9 @@ import com.catering.finance.model.dto.PreInvoiceRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.service.PreInvoiceService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/preinvoices")
@@ -19,10 +18,21 @@ public class PreInvoiceController {
         this.preInvoiceService = preInvoiceService;
     }
 
-    // GET ALL
+    // GET ALL WITH PAGINATION
     @GetMapping
-    public List<PreInvoiceResponseDTO> getAll(){
-        return preInvoiceService.getAllPreInvoices();
+    public Page<PreInvoiceResponseDTO> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction
+    ) {
+
+        return preInvoiceService.getAllPreInvoices(
+                page,
+                size,
+                sortBy,
+                direction
+        );
     }
 
 
