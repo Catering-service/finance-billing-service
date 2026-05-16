@@ -11,30 +11,12 @@ import org.springframework.data.repository.query.Param;
 import java.util.Optional;
 
 public interface PreInvoiceItemRepository  extends JpaRepository<PreInvoiceItem, Integer>{
-
-    @Query(
-            value = "SELECT pii FROM PreInvoiceItem pii " +
-                    "JOIN FETCH pii.pre_invoice " +
-                    "JOIN FETCH pii.item_type",
-            countQuery = "SELECT count(pii) FROM PreInvoiceItem pii"
-    )
-    Page<PreInvoiceItem> findAllOptimized(Pageable pageable);
-
     @Override
     @EntityGraph(attributePaths = {
             "pre_invoice",
             "item_type"
     })
     Page<PreInvoiceItem> findAll(Pageable pageable);
-
-    @Query("SELECT pii FROM PreInvoiceItem pii " +
-            "JOIN FETCH pii.pre_invoice " +
-            "JOIN FETCH pii.item_type " +
-            "WHERE pii.id = :id")
-    Optional<PreInvoiceItem> findByIdOptimized(
-            @Param("id") Integer id
-    );
-
     @Override
     @EntityGraph(attributePaths = {
             "pre_invoice",

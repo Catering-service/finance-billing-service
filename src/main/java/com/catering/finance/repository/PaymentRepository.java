@@ -11,16 +11,6 @@ import org.springframework.data.repository.query.Param;
 import java.util.Optional;
 
 public interface PaymentRepository extends JpaRepository<Payment, Integer>{
-
-    @Query(
-            value = "SELECT p FROM Payment p " +
-                    "JOIN FETCH p.preInvoice " +
-                    "JOIN FETCH p.paymentType " +
-                    "LEFT JOIN FETCH p.invoice",
-            countQuery = "SELECT count(p) FROM Payment p"
-    )
-    Page<Payment> findAllOptimized(Pageable pageable);
-
     @Override
     @EntityGraph(attributePaths = {
             "preInvoice",
@@ -28,13 +18,6 @@ public interface PaymentRepository extends JpaRepository<Payment, Integer>{
             "invoice"
     })
     Page<Payment> findAll(Pageable pageable);
-
-    @Query("SELECT p FROM Payment p " +
-            "JOIN FETCH p.preInvoice " +
-            "JOIN FETCH p.paymentType " +
-            "LEFT JOIN FETCH p.invoice " +
-            "WHERE p.id = :id")
-    Optional<Payment> findByIdOptimized(@Param("id") Integer id);
 
     @Override
     @EntityGraph(attributePaths = {
