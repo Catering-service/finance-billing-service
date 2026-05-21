@@ -23,8 +23,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .addFilterBefore(headerAuthFilter, AnonymousAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/payments/**").hasAnyRole("CLIENT")
-                        .requestMatchers("/api/**").hasRole("ADMIN")
+                        .requestMatchers("/api/payments/**").hasAnyRole("CLIENT", "ADMIN")
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/actuator/**").permitAll()
                         .anyRequest().denyAll()
                 );

@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/preinvoices")
+@RequestMapping({"/api/preinvoices", "/api/admin/preinvoices"})
 public class PreInvoiceController {
 
     private final PreInvoiceService preInvoiceService;

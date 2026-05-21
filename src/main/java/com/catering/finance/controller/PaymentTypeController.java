@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/payment_type")
+@RequestMapping({"/api/payment_type", "/api/admin/payment_type"})
 public class PaymentTypeController {
     private final PaymentTypeService paymentTypeService;
 

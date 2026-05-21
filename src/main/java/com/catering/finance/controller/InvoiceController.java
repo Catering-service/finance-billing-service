@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/invoices")
+@RequestMapping({"/api/invoices", "/api/admin/invoices"})
 public class InvoiceController {
     private final InvoiceService invoiceService;
 

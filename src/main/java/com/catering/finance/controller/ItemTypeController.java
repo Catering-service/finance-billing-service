@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/item_type")
+@RequestMapping({"/api/item_type", "/api/admin/item_type"})
 public class ItemTypeController {
 
     private final ItemTypeService itemTypeService;
