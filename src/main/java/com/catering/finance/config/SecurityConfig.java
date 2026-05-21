@@ -1,0 +1,34 @@
+package com.catering.finance.config;
+
+import com.catering.finance.security.HeaderAuthFilter;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
+
+@Configuration
+public class SecurityConfig {
+
+    private final HeaderAuthFilter headerAuthFilter;
+
+    public SecurityConfig(HeaderAuthFilter headerAuthFilter) {
+        this.headerAuthFilter = headerAuthFilter;
+    }
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+        http
+                .csrf(csrf -> csrf.disable())
+                .addFilterBefore(headerAuthFilter, AnonymousAuthenticationFilter.class)
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/payments/**").hasAnyRole("CLIENT")
+                        .requestMatchers("/api/**").hasRole("ADMIN")
+                        .requestMatchers("/actuator/**").permitAll()
+                        .anyRequest().denyAll()
+                );
+
+        return http.build();
+    }
+}
