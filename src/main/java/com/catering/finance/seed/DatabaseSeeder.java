@@ -39,8 +39,9 @@ public class DatabaseSeeder {
             }
 
             // PaymentType
-            PaymentType cash = paymentTypeRepository.save(new PaymentType("Cash"));
-            PaymentType card = paymentTypeRepository.save(new PaymentType("Card"));
+            PaymentType cash = paymentTypeRepository.save(new PaymentType("pouzece"));
+            PaymentType card = paymentTypeRepository.save(new PaymentType("kartica"));
+            PaymentType invoice = paymentTypeRepository.save(new PaymentType("faktura"));
 
             // Invoice
             Invoice invoice1 = invoiceRepository.save(new Invoice(
