@@ -34,7 +34,7 @@ public class HeaderAuthFilter extends OncePerRequestFilter {
                                     .replace("]", "")
                                     .split(","))
                             .map(String::trim)
-                            .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+                            .map(role -> new SimpleGrantedAuthority(role))
                             .toList();
 
             Authentication auth = new UsernamePasswordAuthenticationToken(
