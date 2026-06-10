@@ -15,7 +15,7 @@ public class PaymentType {
     @NotBlank(message = "Payment type cannot be blank")
     @Size(max = 50, message = "Payment type be less than 50 characters")
     @Column(unique = true)
-    private String paymentType;
+    private String name;
 
 
     // No-arg constructor
@@ -27,7 +27,7 @@ public class PaymentType {
     // All-arg constructor
 
     public PaymentType(String paymentType){
-        this.paymentType = paymentType;
+        this.name = paymentType;
     }
 
 
@@ -37,8 +37,8 @@ public class PaymentType {
         return id;
     }
 
-    public String  getPaymentType(){
-        return paymentType;
+    public String  getName(){
+        return name;
     }
 
 
@@ -48,8 +48,8 @@ public class PaymentType {
         this.id = id;
     }
 
-    public void setPaymentType(String paymentType) {
-        this.paymentType = paymentType;
+    public void setName(String name) {
+        this.name = name;
     }
 
     // Equals

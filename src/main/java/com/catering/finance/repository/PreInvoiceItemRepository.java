@@ -13,14 +13,14 @@ import java.util.Optional;
 public interface PreInvoiceItemRepository  extends JpaRepository<PreInvoiceItem, Integer>{
     @Override
     @EntityGraph(attributePaths = {
-            "pre_invoice",
-            "item_type"
+            "preInvoice",
+            "itemType"
     })
     Page<PreInvoiceItem> findAll(Pageable pageable);
     @Override
     @EntityGraph(attributePaths = {
-            "pre_invoice",
-            "item_type"
+            "preInvoice",
+            "itemType"
     })
     Optional<PreInvoiceItem> findById(Integer id);
 

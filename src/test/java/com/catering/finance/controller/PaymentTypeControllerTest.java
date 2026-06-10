@@ -126,7 +126,7 @@ public class PaymentTypeControllerTest {
                                 .content(objectMapper.writeValueAsString(requestDTO))
                 )
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.paymentType")
+                .andExpect(jsonPath("$.name")
                         .value("New payment type"));
     }
 

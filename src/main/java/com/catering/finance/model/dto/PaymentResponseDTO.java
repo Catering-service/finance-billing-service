@@ -23,21 +23,18 @@ public class PaymentResponseDTO {
 
     private BigDecimal price;
 
-    private Boolean paid;
-
     private Invoice invoice;
 
     public PaymentResponseDTO(){}
 
     public PaymentResponseDTO(Integer id, PreInvoice preInvoice, PaymentType paymentType, String paymentE,
-                              LocalDateTime date, BigDecimal price, Boolean paid, Invoice invoice){
+                              LocalDateTime date, BigDecimal price, Invoice invoice){
         this.id = id;
         this.preInvoice = preInvoice;
         this.paymentType = paymentType;
         this.paymentExecutor = paymentE;
         this.date = date;
         this.price = price;
-        this.paid = paid;
         this.invoice = invoice;
 
     }
@@ -69,9 +66,6 @@ public class PaymentResponseDTO {
         return price;
     }
 
-    public Boolean getPaid() {
-        return paid;
-    }
 
     public Invoice getInvoice() {
         return invoice;
@@ -100,10 +94,6 @@ public class PaymentResponseDTO {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public void setPaid(Boolean paid) {
-        this.paid = paid;
     }
 
     public void setInvoice(Invoice invoice) {

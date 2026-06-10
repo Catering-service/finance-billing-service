@@ -16,6 +16,7 @@ import org.springframework.data.domain.PageRequest;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import static java.lang.Long.valueOf;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -65,8 +66,13 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
         invoice = invoiceRepository.save(
                 new Invoice(
                         "INV-001",
+                        5L,
+                        preInvoice,
                         LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10)
+                        LocalDateTime.now().plusDays(10),
+                        new BigDecimal("1000.00"),
+                        "PENDING",
+                        LocalDateTime.now().plusDays(15)
                 )
         );
     }
@@ -81,7 +87,6 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                true,
                 invoice
         ));
 
@@ -91,7 +96,6 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 "Executor 2",
                 LocalDateTime.now().minusDays(5),
                 new BigDecimal("200000.00"),
-                true,
                 invoice
         ));
 
@@ -107,7 +111,7 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
         for (Payment payment : paymentPage.getContent()) {
 
             assertNotNull(payment.getPreInvoice().getPreInvoiceNumber());
-            assertNotNull(payment.getPaymentType().getPaymentType());
+            assertNotNull(payment.getPaymentType().getName());
 
             if (payment.getInvoice() != null) {
                 assertNotNull(payment.getInvoice().getInvoiceNumber());
@@ -119,9 +123,9 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 getHibernateStatistics().getPrepareStatementCount();
 
         assertEquals(
-                2,
+                1,
                 queryCount,
-                "N+1 detected! Expected 2 queries but found: " + queryCount
+                "N+1 detected! Expected 1 query but found: " + queryCount
         );
     }
 
@@ -136,7 +140,6 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                         "Executor 1",
                         LocalDateTime.now().minusDays(10),
                         new BigDecimal("100000.00"),
-                        true,
                         invoice
                 )
         );
@@ -152,7 +155,7 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                         .orElseThrow();
 
         assertNotNull(payment.getPreInvoice().getPreInvoiceNumber());
-        assertNotNull(payment.getPaymentType().getPaymentType());
+        assertNotNull(payment.getPaymentType().getName());
 
         if (payment.getInvoice() != null) {
             assertNotNull(payment.getInvoice().getInvoiceNumber());

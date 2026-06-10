@@ -46,7 +46,7 @@ class PaymentTypeServiceTest {
 
         paymentType = new PaymentType();
         paymentType.setId(1);
-        paymentType.setPaymentType("New payment type");
+        paymentType.setName("New payment type");
 
         requestDTO = new PaymentTypeRequestDTO("New payment type");
 
@@ -96,7 +96,7 @@ class PaymentTypeServiceTest {
 
         // THEN
         assertNotNull(result);
-        assertEquals("New payment type", result.getPaymentType());
+        assertEquals("New payment type", result.getName());
 
         verify(paymentTypeRepository, times(1)).findById(1);
     }
@@ -138,7 +138,7 @@ class PaymentTypeServiceTest {
 
         // THEN
         assertNotNull(result);
-        assertEquals("New payment type", result.getPaymentType());
+        assertEquals("New payment type", result.getName());
 
         verify(paymentTypeRepository).save(any(PaymentType.class));
     }

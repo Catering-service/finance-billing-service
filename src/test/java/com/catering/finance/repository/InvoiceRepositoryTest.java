@@ -2,54 +2,113 @@ package com.catering.finance.repository;
 
 import com.catering.finance.BaseIntegrationTest;
 import com.catering.finance.model.entity.Invoice;
+import com.catering.finance.model.entity.PreInvoice;
+import com.catering.finance.model.entity.PreInvoiceItem;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+@Transactional
 class InvoiceRepositoryTest extends BaseIntegrationTest {
 
     @Autowired
     private InvoiceRepository invoiceRepository;
 
+    @Autowired
+    private PreInvoiceRepository preInvoiceRepository;
+
+    private PreInvoice preInvoice1;
+
+    private PreInvoice preInvoice2;
+
     @BeforeEach
     void setUp() {
         getHibernateStatistics().clear();
         getHibernateStatistics().setStatisticsEnabled(true);
+
+        preInvoice1 = preInvoiceRepository.save(new PreInvoice(
+                101,
+                "PRE-5001",
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1500.00"),
+                "PENDING"
+        ));
+
+        preInvoice2 = preInvoiceRepository.save(new PreInvoice(
+                102,
+                "PRE-5002",
+                LocalDateTime.now().plusHours(2),
+                LocalDateTime.now().plusHours(12),
+                new BigDecimal("2200.00"),
+                "PAID"
+        ));
     }
 
     @Test
-    void findAll_ShouldExecuteExactlyOneQuery() {
+    void findAll_ShouldExecuteExactlyTwoQueries() {
 
         // GIVEN
         invoiceRepository.save(new Invoice(
                 "INV-001",
+                5L,
+                preInvoice1,
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(30)
         ));
 
         invoiceRepository.save(new Invoice(
-                "INV-002",
+                "Inv-1002",
+                5L,
+                preInvoice2,
                 LocalDateTime.now().plusDays(2),
-                LocalDateTime.now().plusDays(12)
+                LocalDateTime.now().plusDays(12),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(30)
         ));
+
+        entityManager.flush();
+        entityManager.clear();
 
         getHibernateStatistics().clear();
 
         // WHEN
-        invoiceRepository.findAll();
+        Page<Invoice> page =
+                invoiceRepository.findAll(PageRequest.of(0, 10));
+
+        for (Invoice invoice : page.getContent()) {
+
+            assertNotNull(
+                    invoice.getPreInvoice().getPreInvoiceNumber()
+            );
+
+            if (invoice.getPreInvoice() != null) {
+                assertNotNull(invoice.getPreInvoice().getPreInvoiceNumber());
+            }
+
+        }
 
         // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();
 
         assertEquals(
-                1,
+                2,
                 queryCount,
-                "N+1 problem detected! Expected 1 query but found: " + queryCount
+                "N+1 detected! Expected 2 queries but found: " + queryCount
         );
     }
 
@@ -57,19 +116,42 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
     void findById_ShouldExecuteExactlyOneQuery() {
 
         // GIVEN
-        Invoice invoice = invoiceRepository.save(
-                new Invoice(
-                        "INV-003",
-                        LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(15)
-                )
-        );
+        PreInvoice preInvoice3 = preInvoiceRepository.save(new PreInvoice(
+                101,
+                "PRE-5001",
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1500.00"),
+                "PENDING"
+        ));
+
+        Invoice invoice = invoiceRepository.save(new Invoice(
+                "Inv-1003",
+                5L,
+                preInvoice3,
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(15),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(30)
+        ));
+
+
+        entityManager.flush();
+        entityManager.clear();
 
         getHibernateStatistics().clear();
 
         // WHEN
-        invoiceRepository.findById(invoice.getId());
+        Invoice invoice1 =
+                invoiceRepository.findById(invoice.getId())
+                        .orElseThrow();
 
+        assertNotNull(invoice1.getPreInvoice().getPreInvoiceNumber());
+
+        if (invoice1.getPreInvoice() != null) {
+            assertNotNull(invoice1.getPreInvoice().getPreInvoiceNumber());
+        }
         // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();

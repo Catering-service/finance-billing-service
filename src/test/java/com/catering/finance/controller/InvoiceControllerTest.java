@@ -4,8 +4,10 @@ package com.catering.finance.controller;
 import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.model.dto.InvoiceRequestDTO;
 import com.catering.finance.model.dto.InvoiceResponseDTO;
+import com.catering.finance.model.entity.PreInvoice;
 import com.catering.finance.service.InvoiceService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.joda.time.LocalDate;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -16,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import static org.mockito.ArgumentMatchers.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -43,10 +46,16 @@ class InvoiceControllerTest {
 
         // GIVEN
         InvoiceResponseDTO dto = new InvoiceResponseDTO(
-                30,
+                30L,
+                10L,
+                "Event name",
+                "Pre_inv_number",
                 "INV-2026-001",
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(15)
         );
 
         Page<InvoiceResponseDTO> page =
@@ -70,10 +79,16 @@ class InvoiceControllerTest {
 
         // GIVEN
         InvoiceResponseDTO dto = new InvoiceResponseDTO(
-                30,
+                30L,
+                10L,
+                "Event name",
+                "Pre_inv_number",
                 "INV-2026-001",
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(15)
         );
 
         when(invoiceService.getInvoiceById(30))
@@ -102,16 +117,25 @@ class InvoiceControllerTest {
 
         // GIVEN
         InvoiceRequestDTO requestDTO = new InvoiceRequestDTO(
-                "INV-2026-001",
+                "INV-001",
+                5L,
+                5L,
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00")
         );
 
         InvoiceResponseDTO responseDTO = new InvoiceResponseDTO(
-                30,
+                30L,
+                10L,
+                "Event name",
+                "Pre_inv_number",
                 "INV-2026-001",
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(15)
         );
 
         when(invoiceService.createInvoice(any(InvoiceRequestDTO.class)))
@@ -132,16 +156,25 @@ class InvoiceControllerTest {
 
         // GIVEN
         InvoiceRequestDTO requestDTO = new InvoiceRequestDTO(
-                "INV-2026-001",
+                "INV-001",
+                5L,
+                5L,
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00")
         );
 
         InvoiceResponseDTO responseDTO = new InvoiceResponseDTO(
-                30,
+                30L,
+                10L,
+                "Event name",
+                "Pre_inv_number",
                 "INV-2026-001",
                 LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(15)
         );
 
         when(invoiceService.updateInvoice(any(Integer.class),

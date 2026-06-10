@@ -1,7 +1,6 @@
 package com.catering.finance.controller;
 
 import com.catering.finance.exception.ResourceNotFoundException;
-import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PaymentRequestDTO;
 import com.catering.finance.model.dto.PaymentResponseDTO;
 import com.catering.finance.model.entity.Invoice;
@@ -11,10 +10,12 @@ import com.catering.finance.service.PaymentService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -23,13 +24,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 
 @WebMvcTest(PaymentController.class)
 class PaymentControllerTest {
@@ -54,7 +54,6 @@ class PaymentControllerTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(20),
                 new BigDecimal("100000.00"),
-                true,
                 new Invoice()
         );
 
@@ -85,7 +84,6 @@ class PaymentControllerTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                true,
                 new Invoice()
         );
 
@@ -120,7 +118,6 @@ class PaymentControllerTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                true,
                 1
         );
 
@@ -131,7 +128,6 @@ class PaymentControllerTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                true,
                 new Invoice()
         );
 
@@ -158,7 +154,6 @@ class PaymentControllerTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                true,
                 1
         );
 
@@ -169,7 +164,6 @@ class PaymentControllerTest {
                 "Executor 1",
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                true,
                 new Invoice()
         );
 

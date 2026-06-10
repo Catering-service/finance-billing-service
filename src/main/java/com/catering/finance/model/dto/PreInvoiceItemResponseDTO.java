@@ -10,29 +10,29 @@ public class PreInvoiceItemResponseDTO {
 
     private Integer id;
 
-    private PreInvoice pre_invoice;
+    private PreInvoice preInvoice;
 
     private String description;
 
-    private ItemType item_type;
+    private ItemType itemType;
 
     private Integer quantity;
 
-    private BigDecimal unit_price;
+    private BigDecimal unitPrice;
 
-    private BigDecimal total_amount;
+    private BigDecimal totalAmount;
 
     public PreInvoiceItemResponseDTO(){}
 
     public PreInvoiceItemResponseDTO(Integer id, PreInvoice preInvoice, String description, ItemType item_type,
                                      Integer quantity, BigDecimal unit_price, BigDecimal total_amount){
         this.id = id;
-        this.pre_invoice = preInvoice;
+        this.preInvoice = preInvoice;
         this.description = description;
-        this.item_type = item_type;
+        this.itemType = item_type;
         this.quantity = quantity;
-        this.unit_price = unit_price;
-        this.total_amount = total_amount;
+        this.unitPrice = unit_price;
+        this.totalAmount = total_amount;
     }
 
 
@@ -40,7 +40,7 @@ public class PreInvoiceItemResponseDTO {
 
     public Integer getId() { return id; }
     public PreInvoice getPre_invoice() {
-        return pre_invoice;
+        return preInvoice;
     }
 
     public String getDescription(){
@@ -48,7 +48,7 @@ public class PreInvoiceItemResponseDTO {
     }
 
     public ItemType getItem_type(){
-        return item_type;
+        return itemType;
     }
 
     public Integer getQuantity() {
@@ -56,11 +56,11 @@ public class PreInvoiceItemResponseDTO {
     }
 
     public BigDecimal getUnit_price() {
-        return unit_price;
+        return unitPrice;
     }
 
     public BigDecimal getTotal_amount() {
-        return total_amount;
+        return totalAmount;
     }
 
     // Set
@@ -68,7 +68,7 @@ public class PreInvoiceItemResponseDTO {
 
     public void setId(Integer id) { this.id = id; }
     public void setPre_invoice(PreInvoice pre_invoice) {
-        this.pre_invoice = pre_invoice;
+        this.preInvoice = pre_invoice;
     }
 
     public void setDescription(String description) {
@@ -76,7 +76,7 @@ public class PreInvoiceItemResponseDTO {
     }
 
     public void setItem_type(ItemType item_type) {
-        this.item_type = item_type;
+        this.itemType = item_type;
     }
 
     public void setQuantity(Integer quantity) {
@@ -84,10 +84,10 @@ public class PreInvoiceItemResponseDTO {
     }
 
     public void setUnit_price(BigDecimal unit_price) {
-        this.unit_price = unit_price;
+        this.unitPrice = unit_price;
     }
 
     public void setTotal_amount(BigDecimal total_amount) {
-        this.total_amount = total_amount;
+        this.totalAmount = total_amount;
     }
 }

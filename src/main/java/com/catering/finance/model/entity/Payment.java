@@ -36,38 +36,25 @@ public class Payment {
     @DecimalMin(value = "0.0", inclusive = false, message = "Amount must be greater than 0")
     private BigDecimal price;
 
-    @NotNull(message = "Payment status is required")
-    private Boolean paid;
-
     @OneToOne
     @JoinColumn(name = "invoice_id")
     private Invoice invoice;
-
-    @AssertTrue(message = "Paid payments must have an invoice")
-    public boolean isInvoiceValid() {
-        if (paid == null) return true;
-        if (paid) {
-            return invoice != null;
-        }
-        return true;
-    }
 
     // No-args constructor
 
     public Payment() {
     }
 
-    // All-args constrctor
+    // All-args constructor
 
     public Payment(PreInvoice preInvoice, PaymentType paymentType,
                    String paymentExecutor, LocalDateTime date,
-                   BigDecimal price, Boolean paid, Invoice invoice) {
+                   BigDecimal price, Invoice invoice) {
         this.preInvoice = preInvoice;
         this.paymentType = paymentType;
         this.paymentExecutor = paymentExecutor;
         this.date = date;
         this.price = price;
-        this.paid = paid;
         this.invoice = invoice;
     }
 
@@ -98,10 +85,6 @@ public class Payment {
         return price;
     }
 
-    public Boolean getPaid() {
-        return paid;
-    }
-
     public Invoice getInvoice() {
         return invoice;
     }
@@ -130,10 +113,6 @@ public class Payment {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public void setPaid(Boolean paid) {
-        this.paid = paid;
     }
 
     public void setInvoice(Invoice invoice) {

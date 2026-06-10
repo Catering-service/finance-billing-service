@@ -4,13 +4,13 @@ public class PaymentTypeResponseDTO {
 
     private Integer id;
 
-    private String paymentType;
+    private String name;
 
     public PaymentTypeResponseDTO(){}
 
-    public PaymentTypeResponseDTO(Integer id, String paymentType){
+    public PaymentTypeResponseDTO(Integer id, String name){
         this.id = id;
-        this.paymentType = paymentType;
+        this.name = name;
     }
 
     // Get
@@ -19,8 +19,8 @@ public class PaymentTypeResponseDTO {
         return id;
     }
 
-    public String  getPaymentType(){
-        return paymentType;
+    public String getName(){
+        return name;
     }
 
 
@@ -30,7 +30,7 @@ public class PaymentTypeResponseDTO {
         this.id = id;
     }
 
-    public void setPaymentType(String paymentType) {
-        this.paymentType = paymentType;
+    public void setName(String name) {
+        this.name = name;
     }
 }

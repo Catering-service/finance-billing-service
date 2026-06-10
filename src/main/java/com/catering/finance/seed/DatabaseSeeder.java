@@ -43,19 +43,6 @@ public class DatabaseSeeder {
             PaymentType card = paymentTypeRepository.save(new PaymentType("kartica"));
             PaymentType invoice = paymentTypeRepository.save(new PaymentType("faktura"));
 
-            // Invoice
-            Invoice invoice1 = invoiceRepository.save(new Invoice(
-                    "Inv-1001",
-                    LocalDateTime.now().plusDays(1),
-                    LocalDateTime.now().plusDays(25)
-            ));
-
-
-            Invoice invoice2 = invoiceRepository.save(new Invoice(
-                    "Inv-1002",
-                    LocalDateTime.now().plusDays(2),
-                    LocalDateTime.now().plusDays(27)
-            ));
 
             // Item Types
             ItemType menu = itemTypeRepository.save(new ItemType("menu"));
@@ -120,6 +107,31 @@ public class DatabaseSeeder {
                     new BigDecimal("700.00")
             ));
 
+            // Invoice
+            Invoice invoice1 = invoiceRepository.save(new Invoice(
+                    "INV-2025-001",
+                    5L,
+                    "Korporativna večera TechCorp",
+                    preInvoice1,
+                    LocalDateTime.now().minusDays(5),
+                    LocalDateTime.now().plusDays(25),
+                    new BigDecimal("1000.00"),
+                    "PAID",
+                    LocalDateTime.now().plusDays(10)
+            ));
+
+
+            Invoice invoice2 = invoiceRepository.save(new Invoice(
+                    "INV-2025-002",
+                    5L,
+                    "Korporativna večera TechCorp",
+                    preInvoice2,
+                    LocalDateTime.now().plusDays(2),
+                    LocalDateTime.now().plusDays(27),
+                    new BigDecimal("3200.00"),
+                    "PENDING"
+            ));
+
             // Payments
             Payment payment = paymentRepository.save(new Payment(
                     preInvoice1,
@@ -127,7 +139,6 @@ public class DatabaseSeeder {
                     "Marko",
                     LocalDateTime.now().minusDays(5),
                     new BigDecimal("1500.00"),
-                    false,
                     invoice1
             ));
 
@@ -137,7 +148,6 @@ public class DatabaseSeeder {
                     "Amra",
                     LocalDateTime.now().minusDays(2),
                     new BigDecimal("2200.00"),
-                    true,
                     invoice2
             ));
         };

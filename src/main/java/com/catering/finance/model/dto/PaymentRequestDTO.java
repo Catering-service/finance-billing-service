@@ -28,21 +28,18 @@ public class PaymentRequestDTO {
     @DecimalMin(value = "0.0", inclusive = false, message = "Amount must be greater than 0")
     private BigDecimal price;
 
-    @NotNull
-    private Boolean paid;
 
     private Integer invoiceId;
 
     public PaymentRequestDTO(){}
 
     public PaymentRequestDTO( Integer preInvoiceId, Integer paymentTypeId, String paymentE,
-                              LocalDateTime date, BigDecimal price, Boolean paid, Integer invoiceId){
+                              LocalDateTime date, BigDecimal price, Integer invoiceId){
         this.preInvoiceId = preInvoiceId;
         this.paymentTypeId = paymentTypeId;
         this.paymentExecutor = paymentE;
         this.date = date;
         this.price = price;
-        this.paid = paid;
         this.invoiceId = invoiceId;
 
     }
@@ -68,10 +65,6 @@ public class PaymentRequestDTO {
         return price;
     }
 
-    public Boolean getPaid() {
-        return paid;
-    }
-
     public Integer getInvoiceId() {
         return invoiceId;
     }
@@ -95,10 +88,6 @@ public class PaymentRequestDTO {
 
     public void setPrice(BigDecimal price) {
         this.price = price;
-    }
-
-    public void setPaid(Boolean paid) {
-        this.paid = paid;
     }
 
     public void setInvoiceId(Integer invoiceId) {

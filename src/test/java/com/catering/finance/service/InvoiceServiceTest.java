@@ -6,6 +6,7 @@ import com.catering.finance.mapper.InvoiceMapper;
 import com.catering.finance.model.dto.InvoiceRequestDTO;
 import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.entity.Invoice;
+import com.catering.finance.model.entity.PreInvoice;
 import com.catering.finance.repository.InvoiceRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -38,6 +40,7 @@ class InvoiceServiceTest {
     private InvoiceService invoiceService;
 
     private Invoice invoice;
+    private PreInvoice preInvoice;
     private InvoiceRequestDTO requestDTO;
     private InvoiceResponseDTO responseDTO;
 
@@ -47,24 +50,42 @@ class InvoiceServiceTest {
 
         LocalDateTime issueDate = LocalDateTime.now().plusDays(1);
         LocalDateTime paymentDue = LocalDateTime.now().plusDays(10);
+        LocalDateTime validUntil = LocalDateTime.now().plusDays(10);
+
+        preInvoice = new PreInvoice();
+        preInvoice.setId(1);
+        preInvoice.setPreInvoiceNumber("PRE-5001");
+        preInvoice.setIssueDate(issueDate);
+        preInvoice.setValidUntil(validUntil);
 
         invoice = new Invoice();
         invoice.setId(1);
+        invoice.setEventId(1L);
+        invoice.setPreInvoice(preInvoice);
         invoice.setInvoiceNumber("INV-2026-001");
         invoice.setIssueDate(issueDate);
         invoice.setPaymentDue(paymentDue);
 
         requestDTO = new InvoiceRequestDTO(
                 "INV-2026-001",
+                5L,
+                5L,
                 issueDate,
-                paymentDue
+                paymentDue,
+                new BigDecimal("1000.00")
         );
 
         responseDTO = new InvoiceResponseDTO(
-                30,
+                30L,
+                10L,
+                "Event name",
+                "Pre_inv_number",
                 "INV-2026-001",
-                issueDate,
-                paymentDue
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PAID",
+                LocalDateTime.now().plusDays(15)
         );
     }
 
@@ -85,10 +106,16 @@ class InvoiceServiceTest {
 
         when(invoiceMapper.toResponseDTO(invoice2))
                 .thenReturn(new InvoiceResponseDTO(
-                        31,
-                        "INV-2026-002",
-                        LocalDateTime.now(),
-                        LocalDateTime.now()
+                        31L,
+                        10L,
+                        "Event name",
+                        "Pre_inv_number",
+                        "INV-2026-001",
+                        LocalDateTime.now().plusDays(1),
+                        LocalDateTime.now().plusDays(10),
+                        new BigDecimal("1000.00"),
+                        "PAID",
+                        LocalDateTime.now().plusDays(15)
                 ));
 
         // WHEN

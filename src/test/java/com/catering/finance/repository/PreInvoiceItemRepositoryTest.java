@@ -109,9 +109,9 @@ class PreInvoiceItemRepositoryTest extends BaseIntegrationTest {
                 getHibernateStatistics().getPrepareStatementCount();
 
         assertEquals(
-                2,
+                1,
                 queryCount,
-                "N+1 detected! Expected 2 queries but found: " + queryCount
+                "N+1 detected! Expected  query but found: " + queryCount
         );
     }
 

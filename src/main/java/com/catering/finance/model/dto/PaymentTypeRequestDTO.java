@@ -8,24 +8,24 @@ public class PaymentTypeRequestDTO {
 
     @NotBlank(message = "Payment type cannot be blank")
     @Size(max = 50, message = "Payment type be less than 50 characters")
-    private String paymentType;
+    private String name;
 
     public PaymentTypeRequestDTO(){}
 
-    public PaymentTypeRequestDTO(String paymentType){
-        this.paymentType = paymentType;
+    public PaymentTypeRequestDTO(String name){
+        this.name = name;
     }
 
     // Get
 
-    public String  getPaymentType(){
-        return paymentType;
+    public String  getName(){
+        return name;
     }
 
 
     // Set
 
-    public void setPaymentType(String paymentType) {
-        this.paymentType = paymentType;
+    public void setName(String name) {
+        this.name = name;
     }
 }

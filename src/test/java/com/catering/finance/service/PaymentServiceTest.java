@@ -81,7 +81,6 @@ public class PaymentServiceTest {
         payment.setInvoice(invoice);
         payment.setPaymentExecutor("Executor 1");
         payment.setPrice(new BigDecimal("1000.00"));
-        payment.setPaid(true);
         payment.setDate(LocalDateTime.now());
 
         requestDTO = new PaymentRequestDTO(
@@ -90,7 +89,6 @@ public class PaymentServiceTest {
                 "Executor 1",
                 LocalDateTime.now(),
                 new BigDecimal("1000.00"),
-                true,
                 1
         );
 
@@ -101,7 +99,6 @@ public class PaymentServiceTest {
                 "Executor 1",
                 LocalDateTime.now(),
                 new BigDecimal("1000.00"),
-                true,
                 invoice
         );
     }
@@ -129,7 +126,6 @@ public class PaymentServiceTest {
                         "Executor 1",
                         LocalDateTime.now(),
                         new BigDecimal("1000.00"),
-                        true,
                         invoice
                 ));
 

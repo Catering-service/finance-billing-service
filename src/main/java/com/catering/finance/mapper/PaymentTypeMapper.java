@@ -4,11 +4,13 @@ import com.catering.finance.model.dto.PaymentTypeRequestDTO;
 import com.catering.finance.model.dto.PaymentTypeResponseDTO;
 import com.catering.finance.model.entity.PaymentType;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel =  "spring")
 public interface PaymentTypeMapper {
-    PaymentTypeResponseDTO toResponseDTO(PaymentType PaymentType);
+    @Mapping(source = "name", target = "name")
+    PaymentTypeResponseDTO toResponseDTO(PaymentType paymentType);
 
     PaymentType toEntity(PaymentTypeRequestDTO paymentTypeDTO);
 

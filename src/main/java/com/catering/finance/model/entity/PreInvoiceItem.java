@@ -15,7 +15,7 @@ public class PreInvoiceItem {
     @NotNull(message = "Pre-invoice is required")
     @ManyToOne
     @JoinColumn(name = "pre_invoice_id", nullable = false)
-    private PreInvoice pre_invoice;
+    private PreInvoice preInvoice;
 
     @Size(max = 255, message = "Description must be less than 255 characters")
     private String description;
@@ -23,7 +23,7 @@ public class PreInvoiceItem {
     @NotNull(message = "Item type is required")
     @ManyToOne
     @JoinColumn(name = "item_type_id", nullable = false)
-    private ItemType item_type;
+    private ItemType itemType;
 
     @NotNull(message = "Quantity is required")
     @Min(value = 1, message = "Quantity must be at least 1")
@@ -31,18 +31,18 @@ public class PreInvoiceItem {
 
     @NotNull(message = "Unit price is required")
     @DecimalMin(value = "0.0", inclusive = false, message = "Unit price must be greater than 0")
-    private BigDecimal unit_price;
+    private BigDecimal unitPrice;
 
     @NotNull(message = "Total amount is required")
     @DecimalMin(value = "0.0", inclusive = false, message = "Total amount must be greater than 0")
-    private BigDecimal total_amount;
+    private BigDecimal totalAmount;
 
     @AssertTrue(message = "Total amount must equal quantity * unit price")
     public boolean isTotalValid() {
-        if (quantity == null || unit_price == null || total_amount == null) return true;
+        if (quantity == null || unitPrice == null || totalAmount == null) return true;
 
-        BigDecimal expected = unit_price.multiply(BigDecimal.valueOf(quantity));
-        return expected.compareTo(total_amount) == 0;
+        BigDecimal expected = unitPrice.multiply(BigDecimal.valueOf(quantity));
+        return expected.compareTo(totalAmount) == 0;
     }
     // No-arg constructor
 
@@ -54,12 +54,12 @@ public class PreInvoiceItem {
 
     public PreInvoiceItem(PreInvoice pre_invoice_id, String description, ItemType item_type_id,
                           Integer quantity, BigDecimal unit_price, BigDecimal total_amount){
-        this.pre_invoice = pre_invoice_id;
+        this.preInvoice = pre_invoice_id;
         this.description = description;
-        this.item_type = item_type_id;
+        this.itemType = item_type_id;
         this.quantity = quantity;
-        this.unit_price = unit_price;
-        this.total_amount = total_amount;
+        this.unitPrice = unit_price;
+        this.totalAmount = total_amount;
     }
 
 
@@ -70,7 +70,7 @@ public class PreInvoiceItem {
     }
 
     public PreInvoice getPre_invoice() {
-        return pre_invoice;
+        return preInvoice;
     }
 
     public String getDescription(){
@@ -78,7 +78,7 @@ public class PreInvoiceItem {
     }
 
     public ItemType getItem_type(){
-        return item_type;
+        return itemType;
     }
 
     public Integer getQuantity() {
@@ -86,11 +86,11 @@ public class PreInvoiceItem {
     }
 
     public BigDecimal getUnit_price() {
-        return unit_price;
+        return unitPrice;
     }
 
     public BigDecimal getTotal_amount() {
-        return total_amount;
+        return totalAmount;
     }
 
     // Set
@@ -101,7 +101,7 @@ public class PreInvoiceItem {
     }
 
     public void setPreInvoice(PreInvoice pre_invoice) {
-        this.pre_invoice = pre_invoice;
+        this.preInvoice = pre_invoice;
     }
 
     public void setDescription(String description) {
@@ -109,7 +109,7 @@ public class PreInvoiceItem {
     }
 
     public void setItemType(ItemType item_type) {
-        this.item_type = item_type;
+        this.itemType = item_type;
     }
 
     public void setQuantity(Integer quantity) {
@@ -117,11 +117,11 @@ public class PreInvoiceItem {
     }
 
     public void setUnit_price(BigDecimal unit_price) {
-        this.unit_price = unit_price;
+        this.unitPrice = unit_price;
     }
 
     public void setTotal_amount(BigDecimal total_amount) {
-        this.total_amount = total_amount;
+        this.totalAmount = total_amount;
     }
 
     // Equals
