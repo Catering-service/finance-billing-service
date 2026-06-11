@@ -53,7 +53,6 @@ public class InvoiceController {
         String userEmail = authentication.getName();
 
         if (sendEmail) {
-            System.out.println(">>> createAndSend started, userEmail: " + userEmail);
             return invoiceService.createAndSend(dto, userEmail);
         }
         return invoiceService.createInvoice(dto);

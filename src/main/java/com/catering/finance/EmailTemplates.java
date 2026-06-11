@@ -32,21 +32,28 @@ public class EmailTemplates {
 
                 "<tr>" +
                 "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Broj fakture:</td>" +
-                "<td style=\"color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;\">" +
+                "<td style=\"color:white;font-weight:600;font-size:14px;text-align:center;padding:10px 0;\">" +
                 invoice.getInvoiceNumber() +
                 "</td>" +
                 "</tr>" +
 
                 "<tr>" +
+                "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Naziv događaja:</td>" +
+                "<td style=\"color:white;font-weight:600;font-size:14px;text-align:center;padding:10px 0;\">" +
+                invoice.getEventName() +
+                "</td>" +
+                "</tr>" +
+
+                "<tr>" +
                 "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Rok plaćanja:</td>" +
-                "<td style=\"color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;\">" +
+                "<td style=\"color:white;font-weight:600;font-size:14px;text-align:center;padding:10px 0;\">" +
                 invoice.getPaymentDue() +
                 "</td>" +
                 "</tr>" +
 
                 "<tr>" +
                 "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Ukupan iznos:</td>" +
-                "<td style=\"color:#f97316;font-weight:600;font-size:15px;text-align:right;padding:10px 0;\">" +
+                "<td style=\"color:#f97316;font-weight:600;font-size:15px;text-align:center;padding:10px 0;\">" +
                 invoice.getAmount() + " KM" +
                 "</td>" +
                 "</tr>" +

@@ -69,6 +69,7 @@ class InvoiceServiceTest {
         requestDTO = new InvoiceRequestDTO(
                 "INV-2026-001",
                 5L,
+                "N/A",
                 5L,
                 issueDate,
                 paymentDue,

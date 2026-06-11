@@ -119,6 +119,7 @@ class InvoiceControllerTest {
         InvoiceRequestDTO requestDTO = new InvoiceRequestDTO(
                 "INV-001",
                 5L,
+                "N/A",
                 5L,
                 LocalDateTime.now().plusDays(1),
                 LocalDateTime.now().plusDays(10),
@@ -158,6 +159,7 @@ class InvoiceControllerTest {
         InvoiceRequestDTO requestDTO = new InvoiceRequestDTO(
                 "INV-001",
                 5L,
+                "N/A",
                 5L,
                 LocalDateTime.now().plusDays(1),
                 LocalDateTime.now().plusDays(10),

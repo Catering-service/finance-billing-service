@@ -9,6 +9,8 @@ public class InvoiceRequestDTO {
     @NotNull
     private Long eventId;
 
+    private String eventName;
+
     private Long preInvoiceId;
 
     @NotBlank
@@ -38,11 +40,12 @@ public class InvoiceRequestDTO {
 
     public InvoiceRequestDTO() {}
 
-    public InvoiceRequestDTO(String invoiceNumber, Long eventId, Long preInvoiceId,
+    public InvoiceRequestDTO(String invoiceNumber, Long eventId, String eventName, Long preInvoiceId,
                              LocalDateTime issueDate, LocalDateTime paymentDue,
                              BigDecimal amount) {
         this.eventId = eventId;
         this.preInvoiceId = preInvoiceId;
+        this.eventName = eventName;
         this.invoiceNumber = invoiceNumber;
         this.issueDate = issueDate;
         this.paymentDue = paymentDue;
@@ -72,6 +75,9 @@ public class InvoiceRequestDTO {
 
     public Long getPreInvoiceId() { return preInvoiceId; }
 
+    public String getEventName() {
+        return eventName;
+    }
 
     public String getInvoiceNumber() { return invoiceNumber; }
 
@@ -91,6 +97,10 @@ public class InvoiceRequestDTO {
 
 
     public void setEventId(Long eventId) { this.eventId = eventId; }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
 
     public void setPreInvoiceId(Long preInvoiceId) { this.preInvoiceId = preInvoiceId; }
 

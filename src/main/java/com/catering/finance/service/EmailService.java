@@ -24,7 +24,6 @@ public class EmailService {
             helper.setTo(to);
             helper.setSubject("Faktura " + invoice.getInvoiceNumber());
             helper.setText(EmailTemplates.invoiceEmail(invoice), true);
-            //helper.setText("hejhej");
             mailSender.send(message);
         } catch (Exception e) {
             throw new RuntimeException("Greška pri slanju emaila", e);
