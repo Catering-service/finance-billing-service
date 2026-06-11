@@ -35,6 +35,19 @@ public class InvoiceController {
         );
     }
 
+    // GET MY INVOICES
+    @GetMapping("/my")
+    public Page<InvoiceResponseDTO> getMyInvoices(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction,
+            Authentication authentication) {
+
+        String userEmail = authentication.getName();
+        return invoiceService.getInvoicesByUser(userEmail, page, size, sortBy, direction);
+    }
+
 
     // GET BY ID
     @GetMapping("/{id}")
@@ -55,7 +68,7 @@ public class InvoiceController {
         if (sendEmail) {
             return invoiceService.createAndSend(dto, userEmail);
         }
-        return invoiceService.createInvoice(dto);
+        return invoiceService.createInvoice(dto, userEmail);
     }
 
     // UPDATE

@@ -72,7 +72,6 @@ public class InvoiceRequestDTO {
 
     public Long getEventId() { return eventId; }
 
-
     public Long getPreInvoiceId() { return preInvoiceId; }
 
     public String getEventName() {

@@ -21,4 +21,6 @@ public interface InvoiceRepository extends JpaRepository<Invoice, Integer> {
             "preInvoice",
     })
     Optional<Invoice> findById(Integer id);
+
+    Page<Invoice> findByUserEmail(String userEmail, Pageable pageable);
 }

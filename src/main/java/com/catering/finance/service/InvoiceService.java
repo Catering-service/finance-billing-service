@@ -88,6 +88,7 @@ public class InvoiceService {
 
         Invoice entity = invoiceMapper.toEntity(dto);
         entity.setStatus("PENDING");
+        entity.setUserEmail(userEmail);
         System.out.println(">>> entity mapped, status: " + entity.getStatus());
 
         Invoice saved = invoiceRepository.save(entity);
@@ -100,6 +101,27 @@ public class InvoiceService {
         System.out.println(">>> email sent");
 
         return response;
+    }
+
+    @Transactional
+    public InvoiceResponseDTO createInvoice(InvoiceRequestDTO dto, String userEmail) {
+        Invoice entity = invoiceMapper.toEntity(dto);
+        entity.setStatus("PENDING");
+        entity.setUserEmail(userEmail);
+        Invoice saved = invoiceRepository.save(entity);
+        return invoiceMapper.toResponseDTO(saved);
+    }
+
+    public Page<InvoiceResponseDTO> getInvoicesByUser(
+            String userEmail, int page, int size, String sortBy, String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+        return invoiceRepository.findByUserEmail(userEmail, pageable)
+                .map(invoiceMapper::toResponseDTO);
     }
 
 

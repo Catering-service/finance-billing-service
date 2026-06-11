@@ -9,6 +9,8 @@ public class InvoiceResponseDTO {
 
     private Long eventId;
 
+    private String userEmail;
+
     private String eventName;
 
     private String preInvoiceNumber;

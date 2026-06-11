@@ -20,6 +20,12 @@ public class Invoice {
 
     private String eventName;
 
+    @NotNull
+    @Email
+    @Size(max = 100)
+    @NotNull(message = "User e-mail cannot be null")
+    private String userEmail;
+
     @OneToOne
     @JoinColumn(name = "pre_invoice_id")
     private PreInvoice preInvoice;
@@ -62,10 +68,11 @@ public class Invoice {
 
     // All-arg constructor
 
-    public Invoice(String invoiceNumber, Long eventId, String eventName, PreInvoice preInvoice, LocalDateTime issueDate, LocalDateTime paymentDue,
+    public Invoice(String invoiceNumber, Long eventId, String userEmail, String eventName, PreInvoice preInvoice, LocalDateTime issueDate, LocalDateTime paymentDue,
                    BigDecimal amount, String status, LocalDateTime paidAt){
         this.invoiceNumber = invoiceNumber;
         this.eventId = eventId;
+        this.userEmail = userEmail;
         this.eventName = eventName;
         this.preInvoice = preInvoice;
         this.issueDate = issueDate;
@@ -75,10 +82,11 @@ public class Invoice {
         this.paidAt = paidAt;
     }
 
-    public Invoice(String invoiceNumber, Long eventId, String eventName, PreInvoice preInvoice, LocalDateTime issueDate, LocalDateTime paymentDue,
+    public Invoice(String invoiceNumber, Long eventId, String userEmail, String eventName, PreInvoice preInvoice, LocalDateTime issueDate, LocalDateTime paymentDue,
                    BigDecimal amount, String status){
         this.invoiceNumber = invoiceNumber;
         this.eventId = eventId;
+        this.userEmail = userEmail;
         this.eventName = eventName;
         this.preInvoice = preInvoice;
         this.issueDate = issueDate;
@@ -95,6 +103,10 @@ public class Invoice {
 
     public Long getEventId() {
         return eventId;
+    }
+
+    public String getUserEmail() {
+        return userEmail;
     }
 
     public String getEventName() {
@@ -137,6 +149,10 @@ public class Invoice {
 
     public void setEventId(Long eventId) {
         this.eventId = eventId;
+    }
+
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
     }
 
     public void setEventName(String eventName) {

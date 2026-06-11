@@ -111,6 +111,7 @@ public class DatabaseSeeder {
             Invoice invoice1 = invoiceRepository.save(new Invoice(
                     "INV-2025-001",
                     5L,
+                    "email@gmail.com",
                     "Korporativna večera TechCorp",
                     preInvoice1,
                     LocalDateTime.now().minusDays(5),
@@ -124,6 +125,7 @@ public class DatabaseSeeder {
             Invoice invoice2 = invoiceRepository.save(new Invoice(
                     "INV-2025-002",
                     5L,
+                    "email@gmail.com",
                     "Korporativna večera TechCorp",
                     preInvoice2,
                     LocalDateTime.now().plusDays(2),
