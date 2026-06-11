@@ -9,7 +9,6 @@ public class InvoiceRequestDTO {
     @NotNull
     private Long eventId;
 
-    @NotNull
     private Long preInvoiceId;
 
     @NotBlank
@@ -27,6 +26,15 @@ public class InvoiceRequestDTO {
     @DecimalMin(value = "0.0", inclusive = false)
     private BigDecimal amount;
 
+    @Size(max = 100)
+    private String companyName;
+
+    @Size(max = 20)
+    private String taxId;
+
+    @Size(max = 200)
+    private String address;
+
 
     public InvoiceRequestDTO() {}
 
@@ -39,6 +47,24 @@ public class InvoiceRequestDTO {
         this.issueDate = issueDate;
         this.paymentDue = paymentDue;
         this.amount = amount;
+        this.companyName = "companyName";
+        this.taxId = "taxId";
+        this.address = "address";
+    }
+
+    public InvoiceRequestDTO(String invoiceNumber, Long eventId, Long preInvoiceId,
+                             LocalDateTime issueDate, LocalDateTime paymentDue,
+                             BigDecimal amount, String companyName, String taxId,
+                             String address) {
+        this.eventId = eventId;
+        this.preInvoiceId = preInvoiceId;
+        this.invoiceNumber = invoiceNumber;
+        this.issueDate = issueDate;
+        this.paymentDue = paymentDue;
+        this.amount = amount;
+        this.companyName = companyName;
+        this.taxId = taxId;
+        this.address = address;
     }
 
     public Long getEventId() { return eventId; }
@@ -56,6 +82,12 @@ public class InvoiceRequestDTO {
 
     public BigDecimal getAmount() { return amount; }
 
+    public String getCompanyName() { return companyName; }
+
+    public String getTaxId() { return taxId; }
+
+    public String getAddress() { return address; }
+
 
 
     public void setEventId(Long eventId) { this.eventId = eventId; }
@@ -69,4 +101,10 @@ public class InvoiceRequestDTO {
     public void setPaymentDue(LocalDateTime paymentDue) { this.paymentDue = paymentDue; }
 
     public void setAmount(BigDecimal amount) { this.amount = amount; }
+
+    public void setCompanyName(String companyName) { this.companyName = companyName; }
+
+    public void setTaxId(String taxId) { this.taxId = taxId; }
+
+    public void setAddress(String address) { this.address = address; }
 }

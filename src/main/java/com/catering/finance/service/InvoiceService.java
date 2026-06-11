@@ -19,11 +19,14 @@ public class InvoiceService {
 
     private final InvoiceRepository invoiceRepository;
     private final InvoiceMapper invoiceMapper;
+    private final EmailService emailService;
 
     public InvoiceService(InvoiceRepository invoiceRepository,
-                          InvoiceMapper invoiceMapper){
+                          InvoiceMapper invoiceMapper,
+                          EmailService emailService){
         this.invoiceRepository = invoiceRepository;
         this.invoiceMapper = invoiceMapper;
+        this.emailService = emailService;
     }
 
     public Page<InvoiceResponseDTO> getAllInvoices(
@@ -77,5 +80,27 @@ public class InvoiceService {
 
         invoiceRepository.delete(existing);
     }
+
+    @Transactional
+    public InvoiceResponseDTO createAndSend(InvoiceRequestDTO dto, String userEmail) {
+        System.out.println(">>> createAndSend started, userEmail: " + userEmail);
+        System.out.println(">>> dto: " + dto.getEventId() + ", " + dto.getInvoiceNumber());
+
+        Invoice entity = invoiceMapper.toEntity(dto);
+        entity.setStatus("PENDING");
+        System.out.println(">>> entity mapped, status: " + entity.getStatus());
+
+        Invoice saved = invoiceRepository.save(entity);
+        System.out.println(">>> entity saved, id: " + saved.getId());
+
+        InvoiceResponseDTO response = invoiceMapper.toResponseDTO(saved);
+        System.out.println(">>> response mapped, sending email to: " + userEmail);
+
+        emailService.sendInvoice(userEmail, response);
+        System.out.println(">>> email sent");
+
+        return response;
+    }
+
 
 }

@@ -6,6 +6,7 @@ import com.catering.finance.service.InvoiceService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -44,7 +45,17 @@ public class InvoiceController {
     // CREATE
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public InvoiceResponseDTO create(@Valid @RequestBody InvoiceRequestDTO dto){
+    public InvoiceResponseDTO create(
+            @Valid @RequestBody InvoiceRequestDTO dto,
+            @RequestParam(defaultValue = "false") boolean sendEmail,
+            Authentication authentication) {
+
+        String userEmail = authentication.getName();
+
+        if (sendEmail) {
+            System.out.println(">>> createAndSend started, userEmail: " + userEmail);
+            return invoiceService.createAndSend(dto, userEmail);
+        }
         return invoiceService.createInvoice(dto);
     }
 
