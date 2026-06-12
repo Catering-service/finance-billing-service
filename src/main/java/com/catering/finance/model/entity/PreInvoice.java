@@ -36,7 +36,6 @@ public class PreInvoice {
     private String preInvoiceNumber;
 
     @NotNull(message = "Issue date is required")
-    @FutureOrPresent(message = "Issue date must be in the present or future")
     private LocalDateTime issueDate;
 
     @NotNull(message = "Valid until date is required")

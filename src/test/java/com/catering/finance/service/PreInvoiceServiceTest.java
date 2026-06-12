@@ -179,7 +179,7 @@ public class PreInvoiceServiceTest {
 
         // WHEN
         PreInvoiceResponseDTO result =
-                preInvoiceService.createPreInvoice(requestDTO);
+                preInvoiceService.createPreInvoice(requestDTO, "email@gmail.com");
 
         // THEN
         assertNotNull(result);

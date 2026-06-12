@@ -144,7 +144,7 @@ class PreInvoiceControllerTest {
                 "PENDING"
         );
 
-        when(preInvoiceService.createPreInvoice(any(PreInvoiceRequestDTO.class)))
+        when(preInvoiceService.createPreInvoice(any(PreInvoiceRequestDTO.class), "email@gmail.com"))
                 .thenReturn(responseDTO);
 
         // WHEN & THEN
@@ -178,6 +178,10 @@ class PreInvoiceControllerTest {
                 30,
                 1,
                 "PRE-5001",
+                "Event 1",
+                "Client 1",
+                "Client Address 1",
+                LocalDateTime.now().plusDays(20),
                 LocalDateTime.now().plusDays(1),
                 LocalDateTime.now().plusDays(10),
                 new BigDecimal("100000"),

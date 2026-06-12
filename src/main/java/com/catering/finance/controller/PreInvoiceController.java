@@ -46,8 +46,10 @@ public class PreInvoiceController {
     // CREATE
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PreInvoiceResponseDTO create(@Valid @RequestBody PreInvoiceRequestDTO dto){
-        return preInvoiceService.createPreInvoice(dto);
+    public PreInvoiceResponseDTO create(@Valid @RequestBody PreInvoiceRequestDTO dto,
+                                        Authentication authentication){
+        String userEmail = authentication.getName();
+        return preInvoiceService.createPreInvoice(dto, userEmail);
     }
 
     // UPDATE

@@ -14,6 +14,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+
 @Service
 public class PreInvoiceService {
 
@@ -51,11 +53,17 @@ public class PreInvoiceService {
     }
 
     @Transactional
-    public PreInvoiceResponseDTO createPreInvoice(PreInvoiceRequestDTO dto) {
+    public PreInvoiceResponseDTO createPreInvoice(PreInvoiceRequestDTO dto, String userEmail) {
         PreInvoice entity = preInvoiceMapper.toEntity(dto);
+        entity.setIssueDate(LocalDateTime.now());
+
+        entity.setUserEmail(userEmail);
+
         PreInvoice saved = preInvoiceRepository.save(entity);
         return preInvoiceMapper.toResponseDTO(saved);
     }
+
+
 
     @Transactional
     public PreInvoiceResponseDTO updatePreInvoice(Integer id, PreInvoiceRequestDTO dto) {
