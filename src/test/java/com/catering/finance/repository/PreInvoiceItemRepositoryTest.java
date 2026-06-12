@@ -46,6 +46,11 @@ class PreInvoiceItemRepositoryTest extends BaseIntegrationTest {
                 new PreInvoice(
                         1,
                         "INV-001",
+                        "useremail@gmail.com",
+                        "Event 1",
+                        "Client 1",
+                        "Client Address 1",
+                        LocalDateTime.now().plusHours(12),
                         LocalDateTime.now().plusDays(1),
                         LocalDateTime.now().plusDays(10),
                         new BigDecimal("1000.00"),
@@ -54,7 +59,7 @@ class PreInvoiceItemRepositoryTest extends BaseIntegrationTest {
         );
 
         itemType = itemTypeRepository.save(
-                new ItemType("Item type")
+                new ItemType("Item type", new BigDecimal(2500), "Catering")
         );
     }
 
@@ -96,11 +101,11 @@ class PreInvoiceItemRepositoryTest extends BaseIntegrationTest {
         for (PreInvoiceItem item : page.getContent()) {
 
             assertNotNull(
-                    item.getPre_invoice().getPreInvoiceNumber()
+                    item.getPreInvoice().getPreInvoiceNumber()
             );
 
             assertNotNull(
-                    item.getItem_type().getName()
+                    item.getItemType().getName()
             );
         }
 
@@ -142,11 +147,11 @@ class PreInvoiceItemRepositoryTest extends BaseIntegrationTest {
                         .orElseThrow();
 
         assertNotNull(
-                item.getPre_invoice().getPreInvoiceNumber()
+                item.getPreInvoice().getPreInvoiceNumber()
         );
 
         assertNotNull(
-                item.getItem_type().getName()
+                item.getItemType().getName()
         );
 
         // THEN

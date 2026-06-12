@@ -85,4 +85,16 @@ public class PreInvoiceService {
 
         preInvoiceRepository.delete(existing);
     }
+
+    public Page<PreInvoiceResponseDTO> getPreInvoicesByUser(
+            String userEmail, int page, int size, String sortBy, String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("DESC")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+        return preInvoiceRepository.findByUserEmail(userEmail, pageable)
+                .map(preInvoiceMapper::toResponseDTO);
+    }
 }

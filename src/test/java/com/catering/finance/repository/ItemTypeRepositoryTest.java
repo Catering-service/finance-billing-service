@@ -6,6 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ItemTypeRepositoryTest extends BaseIntegrationTest {
@@ -23,9 +25,9 @@ class ItemTypeRepositoryTest extends BaseIntegrationTest {
     void findAll_ShouldExecuteExactlyOneQuery() {
 
         // GIVEN
-        itemTypeRepository.save(new ItemType("New item type"));
+        itemTypeRepository.save(new ItemType("New item type", new BigDecimal(2500), "Catering"));
 
-        itemTypeRepository.save(new ItemType("New item type 2"));
+        itemTypeRepository.save(new ItemType("New item type 2", new BigDecimal(2500), "Catering"));
 
         getHibernateStatistics().clear();
 
@@ -47,7 +49,7 @@ class ItemTypeRepositoryTest extends BaseIntegrationTest {
     void findById_ShouldExecuteExactlyOneQuery() {
 
         // GIVEN
-        ItemType itemType = itemTypeRepository.save(new ItemType("New item type"));
+        ItemType itemType = itemTypeRepository.save(new ItemType("New item type", new BigDecimal(2500), "Catering"));
 
         getHibernateStatistics().clear();
 

@@ -52,6 +52,11 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 new PreInvoice(
                         1,
                         "INV-001",
+                        "useremail1@gmail.com",
+                        "Event 1",
+                        "Client 1",
+                        "Client Address 1",
+                        LocalDateTime.now().plusHours(12),
                         LocalDateTime.now().plusDays(1),
                         LocalDateTime.now().plusDays(10),
                         new BigDecimal("1000.00"),
@@ -67,6 +72,8 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 new Invoice(
                         "INV-001",
                         5L,
+                        "email2@gmail.com",
+                        "Korporativna večera TechCorp",
                         preInvoice,
                         LocalDateTime.now().plusDays(1),
                         LocalDateTime.now().plusDays(10),
@@ -84,7 +91,8 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
         paymentRepository.save(new Payment(
                 preInvoice,
                 paymentType,
-                "Executor 1",
+                "email1@gmial.com",
+                5L,
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
                 invoice
@@ -93,7 +101,8 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
         paymentRepository.save(new Payment(
                 preInvoice,
                 paymentType,
-                "Executor 2",
+                "email2@email.com",
+                3L,
                 LocalDateTime.now().minusDays(5),
                 new BigDecimal("200000.00"),
                 invoice
@@ -137,7 +146,8 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
                 new Payment(
                         preInvoice,
                         paymentType,
-                        "Executor 1",
+                        "email3@gmail.com",
+                        4L,
                         LocalDateTime.now().minusDays(10),
                         new BigDecimal("100000.00"),
                         invoice

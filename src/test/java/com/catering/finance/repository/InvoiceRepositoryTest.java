@@ -38,15 +38,26 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
         preInvoice1 = preInvoiceRepository.save(new PreInvoice(
                 101,
                 "PRE-5001",
+                "useremail@gmail.com",
+                "Event 1",
+                "Client 1",
+                "Client Address 1",
+                LocalDateTime.now().plusHours(12),
                 LocalDateTime.now().plusDays(1),
                 LocalDateTime.now().plusDays(10),
                 new BigDecimal("1500.00"),
                 "PENDING"
+
         ));
 
         preInvoice2 = preInvoiceRepository.save(new PreInvoice(
                 102,
                 "PRE-5002",
+                "useremail@gmail.com",
+                "Event 1",
+                "Client 1",
+                "Client Address 1",
+                LocalDateTime.now().plusHours(12),
                 LocalDateTime.now().plusHours(2),
                 LocalDateTime.now().plusHours(12),
                 new BigDecimal("2200.00"),
@@ -61,6 +72,8 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
         invoiceRepository.save(new Invoice(
                 "INV-001",
                 5L,
+                "email@gmail.com",
+                "Korporativna večera TechCorp",
                 preInvoice1,
                 LocalDateTime.now().plusDays(1),
                 LocalDateTime.now().plusDays(10),
@@ -69,15 +82,18 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
                 LocalDateTime.now().plusDays(30)
         ));
 
+
+
         invoiceRepository.save(new Invoice(
                 "Inv-1002",
                 5L,
+                "email@gmail.com",
+                "Korporativna večera TechCorp",
                 preInvoice2,
                 LocalDateTime.now().plusDays(2),
                 LocalDateTime.now().plusDays(12),
                 new BigDecimal("1000.00"),
-                "PAID",
-                LocalDateTime.now().plusDays(30)
+                "PAID"
         ));
 
         entityManager.flush();
@@ -119,8 +135,13 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
         PreInvoice preInvoice3 = preInvoiceRepository.save(new PreInvoice(
                 101,
                 "PRE-5001",
-                LocalDateTime.now().plusDays(1),
-                LocalDateTime.now().plusDays(10),
+                "useremail@gmail.com",
+                "Event 1",
+                "Client 1",
+                "Client Address 1",
+                LocalDateTime.now().plusDays(20),
+                LocalDateTime.now().plusHours(2),
+                LocalDateTime.now().plusHours(12),
                 new BigDecimal("1500.00"),
                 "PENDING"
         ));
@@ -128,12 +149,13 @@ class InvoiceRepositoryTest extends BaseIntegrationTest {
         Invoice invoice = invoiceRepository.save(new Invoice(
                 "Inv-1003",
                 5L,
+                "email@gmail.com",
+                "Korporativna večera TechCorp",
                 preInvoice3,
                 LocalDateTime.now().plusDays(1),
                 LocalDateTime.now().plusDays(15),
                 new BigDecimal("1000.00"),
-                "PAID",
-                LocalDateTime.now().plusDays(30)
+                "PAID"
         ));
 
 

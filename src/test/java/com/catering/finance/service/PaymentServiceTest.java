@@ -79,14 +79,14 @@ public class PaymentServiceTest {
         payment.setPreInvoice(preInvoice);
         payment.setPaymentType(paymentType);
         payment.setInvoice(invoice);
-        payment.setPaymentExecutor("Executor 1");
         payment.setPrice(new BigDecimal("1000.00"));
         payment.setDate(LocalDateTime.now());
 
         requestDTO = new PaymentRequestDTO(
                 1,
                 1,
-                "Executor 1",
+                "email@email.com",
+                3L,
                 LocalDateTime.now(),
                 new BigDecimal("1000.00"),
                 1

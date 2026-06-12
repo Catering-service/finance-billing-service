@@ -37,6 +37,18 @@ public class PreInvoiceController {
         );
     }
 
+    @GetMapping("/my")
+    public Page<PreInvoiceResponseDTO> getMyInvoices(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(name = "sort", defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "ASC") String direction,
+            Authentication authentication) {
+
+        String userEmail = authentication.getName();
+        return preInvoiceService.getPreInvoicesByUser(userEmail, page, size, sortBy, direction);
+    }
+
     // GET BY ID
     @GetMapping("/{id}")
     public PreInvoiceResponseDTO getById(@PathVariable Integer id){
