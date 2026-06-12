@@ -7,6 +7,15 @@ public class PreInvoiceResponseDTO {
     private Integer id;
     private Integer eventId;
     private String preInvoiceNumber;
+
+    private String eventName;
+
+    private String clientName;
+
+    private String clientAddress;
+
+    private LocalDateTime eventDate;
+
     private LocalDateTime issueDate;
     private LocalDateTime validUntil;
     private BigDecimal totalPrice;
@@ -15,11 +24,16 @@ public class PreInvoiceResponseDTO {
 
     public PreInvoiceResponseDTO(){}
 
-    public PreInvoiceResponseDTO(Integer id, Integer eventId, String preInvoiceNumber, LocalDateTime issueDate,
+    public PreInvoiceResponseDTO(Integer id, Integer eventId, String preInvoiceNumber, String eventName, String clientName,
+                                 String clientAddress, LocalDateTime eventDate, LocalDateTime issueDate,
                                  LocalDateTime validUntil, BigDecimal totalPrice, String status){
         this.id = id;
         this.eventId = eventId;
         this.preInvoiceNumber = preInvoiceNumber;
+        this.eventName = eventName;
+        this.clientName = clientName;
+        this.clientAddress = clientAddress;
+        this.eventDate = eventDate;
         this.issueDate = issueDate;
         this.validUntil = validUntil;
         this.totalPrice = totalPrice;
@@ -38,6 +52,22 @@ public class PreInvoiceResponseDTO {
 
     public String getPreInvoiceNumber(){
         return preInvoiceNumber;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public String getClientName() {
+        return clientName;
+    }
+
+    public String getClientAddress() {
+        return clientAddress;
+    }
+
+    public LocalDateTime getEventDate() {
+        return eventDate;
     }
 
     public LocalDateTime getIssueDate() {
@@ -67,6 +97,22 @@ public class PreInvoiceResponseDTO {
 
     public void setPreInvoiceNumber(String preInvoiceNumber) {
         this.preInvoiceNumber = preInvoiceNumber;
+    }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    public void setClientName(String clientName) {
+        this.clientName = clientName;
+    }
+
+    public void setClientAddress(String clientAddress) {
+        this.clientAddress = clientAddress;
+    }
+
+    public void setEventDate(LocalDateTime eventDate) {
+        this.eventDate = eventDate;
     }
 
     public void setIssueDate(LocalDateTime issueDate) {

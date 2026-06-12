@@ -17,6 +17,19 @@ public class PreInvoice {
     @NotNull(message = "Event ID is required")
     private Integer eventId;
 
+    @Email
+    @Size(max = 100)
+    @NotNull(message = "User e-mail cannot be null")
+    private String userEmail;
+
+    private String eventName;
+
+    private String clientName;
+
+    private String clientAddress;
+
+    private LocalDateTime eventDate;
+
     @NotBlank(message = "Pre-invoice number cannot be blank")
     @Size(max = 50, message = "Pre-invoice number must be less than 50 characters")
     @Column(name = "pre_invoice_number", nullable = false, unique = true)
@@ -52,11 +65,16 @@ public class PreInvoice {
 
     // All-arg constructor
 
-    public PreInvoice(Integer eventId, String preInvoiceNumber,
-                      LocalDateTime issueDate, LocalDateTime validUntil, BigDecimal totalPrice,
-                      String status){
+    public PreInvoice(Integer eventId, String preInvoiceNumber, String userEmail, String eventName,
+                      String clientName, String clientAddress, LocalDateTime eventDate,
+                      LocalDateTime issueDate, LocalDateTime validUntil, BigDecimal totalPrice, String status){
         this.eventId = eventId;
         this.preInvoiceNumber = preInvoiceNumber;
+        this.userEmail = userEmail;
+        this.eventName = eventName;
+        this.clientName = clientName;
+        this.clientAddress = clientAddress;
+        this.eventDate = eventDate;
         this.issueDate = issueDate;
         this.validUntil = validUntil;
         this.totalPrice = totalPrice;
@@ -72,6 +90,26 @@ public class PreInvoice {
 
     public Integer getEventId() {
         return eventId;
+    }
+
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public String getClientName() {
+        return clientName;
+    }
+
+    public String getClientAddress() {
+        return clientAddress;
+    }
+
+    public LocalDateTime getEventDate() {
+        return eventDate;
     }
 
     public String getPreInvoiceNumber(){
@@ -103,6 +141,26 @@ public class PreInvoice {
 
     public void setEventId(Integer eventId) {
         this.eventId = eventId;
+    }
+
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    public void setClientName(String clientName) {
+        this.clientName = clientName;
+    }
+
+    public void setClientAddress(String clientAddress) {
+        this.clientAddress = clientAddress;
+    }
+
+    public void setEventDate(LocalDateTime eventDate) {
+        this.eventDate = eventDate;
     }
 
     public void setPreInvoiceNumber(String preInvoiceNumber) {

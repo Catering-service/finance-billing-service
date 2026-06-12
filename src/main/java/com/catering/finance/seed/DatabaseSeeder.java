@@ -53,6 +53,11 @@ public class DatabaseSeeder {
             PreInvoice preInvoice1 = preInvoiceRepository.save(new PreInvoice(
                     101,
                     "PRE-5001",
+                    "useremail@gmail.com",
+                    "Event 1",
+                    "Client 1",
+                    "Client Address 1",
+                    LocalDateTime.now().plusDays(20),
                     LocalDateTime.now().plusDays(1),
                     LocalDateTime.now().plusDays(10),
                     new BigDecimal("1500.00"),
@@ -62,6 +67,11 @@ public class DatabaseSeeder {
             PreInvoice preInvoice2 = preInvoiceRepository.save(new PreInvoice(
                     102,
                     "PRE-5002",
+                    "useremail@gmail.com",
+                    "Event 1",
+                    "Client 1",
+                    "Client Address 1",
+                    LocalDateTime.now().plusDays(20),
                     LocalDateTime.now().plusHours(2),
                     LocalDateTime.now().plusHours(12),
                     new BigDecimal("2200.00"),
