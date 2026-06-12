@@ -14,9 +14,8 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @NotNull(message = "Pre-invoice is required")
     @OneToOne
-    @JoinColumn(name = "pre_invoice_id", nullable = false)
+    @JoinColumn(name = "pre_invoice_id")
     private PreInvoice preInvoice;
 
     @NotNull(message = "Payment type is required")
@@ -24,9 +23,14 @@ public class Payment {
     @JoinColumn(name = "payment_type_id", nullable = false)
     private PaymentType paymentType;
 
-    @NotBlank(message = "Payment executor cannot be blank")
-    @Size(max = 100, message = "Payment executor must be less than 100 characters")
-    private String paymentExecutor;
+    @Email
+    @Size(max = 100)
+    @Column(name = "user_email")
+    private String userEmail;
+
+    @NotNull(message = "Event ID is required")
+    @Column(name = "event_id")
+    private Long eventId;
 
     @NotNull(message = "Payment date is required")
     @PastOrPresent(message = "Payment date cannot be in the future")
@@ -48,11 +52,12 @@ public class Payment {
     // All-args constructor
 
     public Payment(PreInvoice preInvoice, PaymentType paymentType,
-                   String paymentExecutor, LocalDateTime date,
+                   String userEmail, Long eventId, LocalDateTime date,
                    BigDecimal price, Invoice invoice) {
         this.preInvoice = preInvoice;
         this.paymentType = paymentType;
-        this.paymentExecutor = paymentExecutor;
+        this.userEmail = userEmail;
+        this.eventId = eventId;
         this.date = date;
         this.price = price;
         this.invoice = invoice;
@@ -73,8 +78,12 @@ public class Payment {
         return paymentType;
     }
 
-    public String getPaymentExecutor() {
-        return paymentExecutor;
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public Long getEventId() {
+        return eventId;
     }
 
     public LocalDateTime getDate() {
@@ -103,8 +112,12 @@ public class Payment {
         this.paymentType = paymentType;
     }
 
-    public void setPaymentExecutor(String paymentExecutor) {
-        this.paymentExecutor = paymentExecutor;
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
+
+    public void setEventId(Long eventId) {
+        this.eventId = eventId;
     }
 
     public void setDate(LocalDateTime date) {

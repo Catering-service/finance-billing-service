@@ -83,23 +83,19 @@ public class InvoiceService {
 
     @Transactional
     public InvoiceResponseDTO createAndSend(InvoiceRequestDTO dto, String userEmail) {
-        System.out.println(">>> createAndSend started, userEmail: " + userEmail);
-        System.out.println(">>> dto: " + dto.getEventId() + ", " + dto.getInvoiceNumber());
-
         Invoice entity = invoiceMapper.toEntity(dto);
         entity.setStatus("PENDING");
         entity.setUserEmail(userEmail);
-        System.out.println(">>> entity mapped, status: " + entity.getStatus());
-
+        // Generate unique invoice number
+        entity.setInvoiceNumber("INV-" + System.currentTimeMillis());
         Invoice saved = invoiceRepository.save(entity);
-        System.out.println(">>> entity saved, id: " + saved.getId());
-
         InvoiceResponseDTO response = invoiceMapper.toResponseDTO(saved);
-        System.out.println(">>> response mapped, sending email to: " + userEmail);
-
-        emailService.sendInvoice(userEmail, response);
-        System.out.println(">>> email sent");
-
+        try {
+            emailService.sendInvoice(userEmail, response);
+        } catch (Exception e) {
+            // Email failure shouldn't break the invoice creation
+            System.err.println("Email sending failed: " + e.getMessage());
+        }
         return response;
     }
 

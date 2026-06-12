@@ -10,87 +10,60 @@ import java.time.LocalDateTime;
 
 public class PaymentRequestDTO {
 
-    @NotNull
     private Integer preInvoiceId;
 
     @NotNull
     private Integer paymentTypeId;
 
-    @NotBlank
-    @Size(max = 100)
-    private String paymentExecutor;
+    @Email
+    private String userEmail;
 
     @NotNull
-    @PastOrPresent(message = "Payment date cannot be in the future")
+    private Long eventId;
+
+    @NotNull
     private LocalDateTime date;
 
     @NotNull
     @DecimalMin(value = "0.0", inclusive = false, message = "Amount must be greater than 0")
     private BigDecimal price;
 
-
     private Integer invoiceId;
 
     public PaymentRequestDTO(){}
 
-    public PaymentRequestDTO( Integer preInvoiceId, Integer paymentTypeId, String paymentE,
-                              LocalDateTime date, BigDecimal price, Integer invoiceId){
+    public PaymentRequestDTO(Integer preInvoiceId, Integer paymentTypeId, String userEmail,
+                              Long eventId, LocalDateTime date, BigDecimal price, Integer invoiceId){
         this.preInvoiceId = preInvoiceId;
         this.paymentTypeId = paymentTypeId;
-        this.paymentExecutor = paymentE;
+        this.userEmail = userEmail;
+        this.eventId = eventId;
         this.date = date;
         this.price = price;
         this.invoiceId = invoiceId;
-
     }
     // get & set
 
-    public Integer getPreInvoiceId(){
-        return preInvoiceId;
-    }
+    public Integer getPreInvoiceId(){ return preInvoiceId; }
 
-    public Integer getPaymentTypeId() {
-        return paymentTypeId;
-    }
+    public Integer getPaymentTypeId() { return paymentTypeId; }
 
-    public String getPaymentExecutor() {
-        return paymentExecutor;
-    }
+    public String getUserEmail() { return userEmail; }
 
-    public LocalDateTime getDate() {
-        return date;
-    }
+    public Long getEventId() { return eventId; }
 
-    public BigDecimal getPrice() {
-        return price;
-    }
+    public LocalDateTime getDate() { return date; }
 
-    public Integer getInvoiceId() {
-        return invoiceId;
-    }
+    public BigDecimal getPrice() { return price; }
 
+    public Integer getInvoiceId() { return invoiceId; }
 
-    public void setPreInvoiceId(Integer preInvoiceId) {
-        this.preInvoiceId = preInvoiceId;
-    }
-
-    public void setPaymentTypeId(Integer paymentTypeId) {
-        this.paymentTypeId = paymentTypeId;
-    }
-
-    public void setPaymentExecutor(String paymentExecutor) {
-        this.paymentExecutor = paymentExecutor;
-    }
-
-    public void setDate(LocalDateTime date) {
-        this.date = date;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
-
-    public void setInvoiceId(Integer invoiceId) {
-        this.invoiceId = invoiceId;
-    }
+    public void setPreInvoiceId(Integer preInvoiceId) { this.preInvoiceId = preInvoiceId; }
+    public void setPaymentTypeId(Integer paymentTypeId) { this.paymentTypeId = paymentTypeId; }
+    public void setUserEmail(String userEmail) { this.userEmail = userEmail; }
+    public void setEventId(Long eventId) { this.eventId = eventId; }
+    public void setDate(LocalDateTime date) { this.date = date; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public void setInvoiceId(Integer invoiceId) { this.invoiceId = invoiceId; }
 }
+

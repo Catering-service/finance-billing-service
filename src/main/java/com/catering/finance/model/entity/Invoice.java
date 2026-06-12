@@ -40,15 +40,8 @@ public class Invoice {
     private LocalDateTime issueDate;
 
     @NotNull(message = "Payment due cannot be null")
-    @Future(message = "Payment due must be in the future")
     @Column(nullable = false)
     private LocalDateTime paymentDue;
-
-    @AssertTrue(message = "Payment due must be after issue date")
-    public boolean isPaymentDueValid() {
-        if (issueDate == null || paymentDue == null) return true;
-        return paymentDue.isAfter(issueDate);
-    }
 
     @NotNull(message = "Amount is required")
     @DecimalMin(value = "0.0", inclusive = false, message = "Amount must be greater than 0")

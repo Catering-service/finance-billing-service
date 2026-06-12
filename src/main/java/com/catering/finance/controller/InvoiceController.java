@@ -23,7 +23,7 @@ public class InvoiceController {
     public Page<InvoiceResponseDTO> getAll(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(name = "sort", defaultValue = "id") String sortBy,
             @RequestParam(defaultValue = "ASC") String direction
     ) {
 
@@ -40,7 +40,7 @@ public class InvoiceController {
     public Page<InvoiceResponseDTO> getMyInvoices(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(name = "sort", defaultValue = "id") String sortBy,
             @RequestParam(defaultValue = "ASC") String direction,
             Authentication authentication) {
 

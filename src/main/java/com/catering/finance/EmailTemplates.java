@@ -1,10 +1,20 @@
 package com.catering.finance;
 
 import com.catering.finance.model.dto.InvoiceResponseDTO;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class EmailTemplates {
 
+    private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("dd.MM.yyyy.", Locale.forLanguageTag("bs"));
+
     public static String invoiceEmail(InvoiceResponseDTO invoice) {
+        String eventName = invoice.getEventName() != null && !invoice.getEventName().isBlank()
+                ? invoice.getEventName() : "N/A";
+        String dueDate = invoice.getPaymentDue() != null
+                ? invoice.getPaymentDue().format(DATE_FMT) : "N/A";
+        String amount = invoice.getAmount() != null ? invoice.getAmount().toString() : "0";
+
         return "<html>" +
                 "<body style=\"margin:0;padding:0;background-color:#0a0a0a;font-family:'Segoe UI',Arial,sans-serif;\">" +
                 "<div style=\"max-width:600px;margin:40px auto;padding:0 16px;\">" +
@@ -33,28 +43,28 @@ public class EmailTemplates {
                 "<tr>" +
                 "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Broj fakture:</td>" +
                 "<td style=\"color:white;font-weight:600;font-size:14px;text-align:center;padding:10px 0;\">" +
-                invoice.getInvoiceNumber() +
+                (invoice.getInvoiceNumber() != null ? invoice.getInvoiceNumber() : "N/A") +
                 "</td>" +
                 "</tr>" +
 
                 "<tr>" +
-                "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Naziv događaja:</td>" +
+                "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Događaj:</td>" +
                 "<td style=\"color:white;font-weight:600;font-size:14px;text-align:center;padding:10px 0;\">" +
-                invoice.getEventName() +
+                eventName +
                 "</td>" +
                 "</tr>" +
 
                 "<tr>" +
                 "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Rok plaćanja:</td>" +
                 "<td style=\"color:white;font-weight:600;font-size:14px;text-align:center;padding:10px 0;\">" +
-                invoice.getPaymentDue() +
+                dueDate +
                 "</td>" +
                 "</tr>" +
 
                 "<tr>" +
                 "<td style=\"color:#888;font-size:14px;padding:10px 0;\">Ukupan iznos:</td>" +
                 "<td style=\"color:#f97316;font-weight:600;font-size:15px;text-align:center;padding:10px 0;\">" +
-                invoice.getAmount() + " KM" +
+                amount + " KM" +
                 "</td>" +
                 "</tr>" +
 
