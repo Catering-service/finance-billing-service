@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface PreInvoiceItemRepository  extends JpaRepository<PreInvoiceItem, Integer>{
@@ -23,5 +24,7 @@ public interface PreInvoiceItemRepository  extends JpaRepository<PreInvoiceItem,
             "itemType"
     })
     Optional<PreInvoiceItem> findById(Integer id);
+
+    List<PreInvoiceItem> findByPreInvoiceId(Integer preInvoiceId);
 
 }

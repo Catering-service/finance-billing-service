@@ -115,7 +115,8 @@ class PaymentControllerTest {
         PaymentRequestDTO requestDTO = new PaymentRequestDTO(
                 1,
                 1,
-                "Executor 1",
+                "email@gmail.com",
+                1L,
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
                 1
@@ -151,7 +152,8 @@ class PaymentControllerTest {
         PaymentRequestDTO requestDTO = new PaymentRequestDTO(
                 1,
                 1,
-                "Executor 1",
+                "email@gmail.com",
+                1L,
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
                 1

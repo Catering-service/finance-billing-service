@@ -53,9 +53,9 @@ class ItemTypeServiceTest {
         itemType.setId(1);
         itemType.setName("New item type");
 
-        requestDTO = new ItemTypeRequestDTO("New item type");
+        requestDTO = new ItemTypeRequestDTO("New item type", new BigDecimal(50), "Catering");
 
-        responseDTO = new ItemTypeResponseDTO(30, "New item type");
+        responseDTO = new ItemTypeResponseDTO(30, "New item type", new BigDecimal(50), "Catering");
     }
 
     @Test
@@ -74,7 +74,7 @@ class ItemTypeServiceTest {
                 .thenReturn(responseDTO);
 
         when(itemTypeMapper.toResponseDTO(itemType2))
-                .thenReturn(new ItemTypeResponseDTO(40, "New item type"));
+                .thenReturn(new ItemTypeResponseDTO(40, "New item type", new BigDecimal(50), "Catering"));
 
         // WHEN
         Page<ItemTypeResponseDTO> result =

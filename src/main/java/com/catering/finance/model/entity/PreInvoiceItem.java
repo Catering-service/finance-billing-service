@@ -69,7 +69,7 @@ public class PreInvoiceItem {
         return id;
     }
 
-    public PreInvoice getPre_invoice() {
+    public PreInvoice getPreInvoice() {
         return preInvoice;
     }
 
@@ -77,7 +77,7 @@ public class PreInvoiceItem {
         return description;
     }
 
-    public ItemType getItem_type(){
+    public ItemType getItemType(){
         return itemType;
     }
 
@@ -85,11 +85,11 @@ public class PreInvoiceItem {
         return quantity;
     }
 
-    public BigDecimal getUnit_price() {
+    public BigDecimal getUnitPrice() {
         return unitPrice;
     }
 
-    public BigDecimal getTotal_amount() {
+    public BigDecimal getTotalAmount() {
         return totalAmount;
     }
 
@@ -116,11 +116,11 @@ public class PreInvoiceItem {
         this.quantity = quantity;
     }
 
-    public void setUnit_price(BigDecimal unit_price) {
+    public void setUnitPrice(BigDecimal unit_price) {
         this.unitPrice = unit_price;
     }
 
-    public void setTotal_amount(BigDecimal total_amount) {
+    public void setTotalAmount(BigDecimal total_amount) {
         this.totalAmount = total_amount;
     }
 

@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping({"/api/preinvoiceitems", "/api/admin/preinvoiceitems"})
 public class PreInvoiceItemController {
@@ -62,5 +64,11 @@ public class PreInvoiceItemController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Integer id){
         preInvoiceItemService.deletePreInvoiceItem(id);
+    }
+
+    // GET BY INVOICE ID
+    @GetMapping("/by-preinvoice/{preInvoiceId}")
+    public List<PreInvoiceItemResponseDTO> getByPreInvoiceId(@PathVariable Integer preInvoiceId) {
+        return preInvoiceItemService.getItemsByPreInvoiceId(preInvoiceId);
     }
 }

@@ -14,6 +14,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
@@ -41,7 +42,7 @@ public class ItemTypeControllerTest {
     void getAll_ShouldReturnPage() throws Exception {
 
         // GIVEN
-        ItemTypeResponseDTO dto = new ItemTypeResponseDTO(40, "New item type");
+        ItemTypeResponseDTO dto = new ItemTypeResponseDTO(40, "New item type", new BigDecimal(50), "Catering");
 
         Page<ItemTypeResponseDTO> page =
                 new PageImpl<>(List.of(dto));
@@ -63,7 +64,7 @@ public class ItemTypeControllerTest {
     void getById_ShouldReturnOk() throws Exception {
 
         // GIVEN
-        ItemTypeResponseDTO dto = new ItemTypeResponseDTO(40, "New item type");
+        ItemTypeResponseDTO dto = new ItemTypeResponseDTO(40, "New item type", new BigDecimal(50), "Catering");
 
         when(itemTypeService.getItemTypeById(40))
                 .thenReturn(dto);
@@ -90,9 +91,9 @@ public class ItemTypeControllerTest {
     void create_ShouldReturnCreated() throws Exception {
 
         // GIVEN
-        ItemTypeRequestDTO requestDTO = new ItemTypeRequestDTO("New item type");
+        ItemTypeRequestDTO requestDTO = new ItemTypeRequestDTO("New item type", new BigDecimal(50), "Catering");
 
-        ItemTypeResponseDTO responseDTO = new ItemTypeResponseDTO(40,"New item type");
+        ItemTypeResponseDTO responseDTO = new ItemTypeResponseDTO(40,"New item type", new BigDecimal(50), "Catering");
 
         when(itemTypeService.createItemType(any(ItemTypeRequestDTO.class)))
                 .thenReturn(responseDTO);
@@ -111,9 +112,9 @@ public class ItemTypeControllerTest {
     void update_ShouldReturnOk() throws Exception {
 
         // GIVEN
-        ItemTypeRequestDTO requestDTO = new ItemTypeRequestDTO("New item type");
+        ItemTypeRequestDTO requestDTO = new ItemTypeRequestDTO("New item type", new BigDecimal(50), "Catering");
 
-        ItemTypeResponseDTO responseDTO = new ItemTypeResponseDTO(40, "New item type");
+        ItemTypeResponseDTO responseDTO = new ItemTypeResponseDTO(40, "New item type", new BigDecimal(50), "Catering");
 
         when(itemTypeService.updateItemType(any(Integer.class),
                 any(ItemTypeRequestDTO.class)))

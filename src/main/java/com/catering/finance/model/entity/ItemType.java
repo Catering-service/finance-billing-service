@@ -2,7 +2,10 @@ package com.catering.finance.model.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
 
 
 @Entity
@@ -18,6 +21,11 @@ public class ItemType {
     @Column(unique = true)
     private String name;
 
+    @NotNull(message = "Price is required")
+    private BigDecimal price;
+
+    private String category;
+
 
     // No-arg constructor
 
@@ -27,8 +35,10 @@ public class ItemType {
 
     // All-arg constructor
 
-    public ItemType(String name){
+    public ItemType(String name, BigDecimal price, String category){
         this.name = name;
+        this.price = price;
+        this.category = category;
     }
 
 
@@ -42,6 +52,13 @@ public class ItemType {
         return name;
     }
 
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public String getCategory() {
+        return category;
+    }
 
     // Set
 
@@ -53,6 +70,13 @@ public class ItemType {
         this.name = name;
     }
 
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
 
     // Equals
     @Override

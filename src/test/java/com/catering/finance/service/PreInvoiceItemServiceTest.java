@@ -66,8 +66,8 @@ public class PreInvoiceItemServiceTest {
         preInvoiceItem.setDescription("Description");
         preInvoiceItem.setItemType(itemType);
         preInvoiceItem.setQuantity(12);
-        preInvoiceItem.setUnit_price(new BigDecimal("1000"));
-        preInvoiceItem.setTotal_amount(new BigDecimal("12000"));
+        preInvoiceItem.setUnitPrice(new BigDecimal("1000"));
+        preInvoiceItem.setTotalAmount(new BigDecimal("12000"));
 
         requestDTO = new PreInvoiceItemRequestDTO(
                 1,
@@ -182,8 +182,8 @@ public class PreInvoiceItemServiceTest {
 
         assertNotNull(result);
 
-        assertEquals(preInvoice, preInvoiceItem.getPre_invoice());
-        assertEquals(itemType, preInvoiceItem.getItem_type());
+        assertEquals(preInvoice, preInvoiceItem.getPreInvoice());
+        assertEquals(itemType, preInvoiceItem.getItemType());
 
         verify(preInvoiceItemRepository).save(preInvoiceItem);
     }

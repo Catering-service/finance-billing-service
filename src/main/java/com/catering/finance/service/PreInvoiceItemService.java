@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class PreInvoiceItemService {
@@ -67,10 +68,10 @@ public class PreInvoiceItemService {
 
         PreInvoiceItem entity = preInvoiceItemMapper.toEntity(dto);
 
-        PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPre_invoice_id())
+        PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPreInvoiceId())
                 .orElseThrow(() -> new ResourceNotFoundException("PreInvoice item not found"));
 
-        ItemType itemType = itemTypeRepository.findById(dto.getItem_type_id())
+        ItemType itemType = itemTypeRepository.findById(dto.getItemTypeId())
                 .orElseThrow(() -> new ResourceNotFoundException("ItemType not found"));
 
         entity.setPreInvoice(preInvoice);
@@ -100,6 +101,13 @@ public class PreInvoiceItemService {
                         new ResourceNotFoundException("Cannot delete. PreInvoice item not found with id: " + id));
 
         preInvoiceItemRepository.delete(existing);
+    }
+
+    public List<PreInvoiceItemResponseDTO> getItemsByPreInvoiceId(Integer preInvoiceId) {
+        return preInvoiceItemRepository.findByPreInvoiceId(preInvoiceId)
+                .stream()
+                .map(preInvoiceItemMapper::toResponseDTO)
+                .collect(Collectors.toList());
     }
 
 }
