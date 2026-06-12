@@ -138,7 +138,8 @@ public class DatabaseSeeder {
             Payment payment = paymentRepository.save(new Payment(
                     preInvoice1,
                     cash,
-                    "Marko",
+                    "marko@mail.com",
+                    10L,
                     LocalDateTime.now().minusDays(5),
                     new BigDecimal("1500.00"),
                     invoice1
@@ -147,7 +148,8 @@ public class DatabaseSeeder {
             Payment payment2 = paymentRepository.save(new Payment(
                     preInvoice2,
                     card,
-                    "Amra",
+                    "amra@mail.com",
+                    11L,
                     LocalDateTime.now().minusDays(2),
                     new BigDecimal("2200.00"),
                     invoice2

@@ -10,12 +10,10 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface InvoiceMapper {
 
-    @Mapping(source = "eventName", target = "eventName")
     Invoice toEntity(InvoiceRequestDTO invoiceDTO);
 
-    @Mapping(source = "eventName", target = "eventName")
+    @Mapping(target = "preInvoiceNumber", expression = "java(invoice.getPreInvoice() != null ? invoice.getPreInvoice().getPreInvoiceNumber() : \"\")")
     InvoiceResponseDTO toResponseDTO(Invoice invoice);
 
-    @Mapping(source = "eventName", target = "eventName")
     Invoice updateEntityFromDto(InvoiceRequestDTO dto, @MappingTarget Invoice existing);
 }

@@ -21,7 +21,6 @@ public class InvoiceRequestDTO {
     private LocalDateTime issueDate;
 
     @NotNull
-    @Future
     private LocalDateTime paymentDue;
 
     @NotNull

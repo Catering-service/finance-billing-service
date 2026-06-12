@@ -73,13 +73,14 @@ public class PaymentService {
 
         Payment entity = paymentMapper.toEntity(dto);
 
-        PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPreInvoiceId())
-                .orElseThrow(() -> new ResourceNotFoundException("PreInvoice not found"));
+        if (dto.getPreInvoiceId() != null) {
+            PreInvoice preInvoice = preInvoiceRepository.findById(dto.getPreInvoiceId())
+                    .orElseThrow(() -> new ResourceNotFoundException("PreInvoice not found"));
+            entity.setPreInvoice(preInvoice);
+        }
 
         PaymentType paymentType = paymentTypeRepository.findById(dto.getPaymentTypeId())
                 .orElseThrow(() -> new ResourceNotFoundException("PaymentType not found"));
-
-        entity.setPreInvoice(preInvoice);
         entity.setPaymentType(paymentType);
 
         if (dto.getInvoiceId() != null) {
