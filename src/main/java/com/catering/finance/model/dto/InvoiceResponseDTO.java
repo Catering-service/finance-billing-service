@@ -27,6 +27,18 @@ public class InvoiceResponseDTO {
 
     private LocalDateTime paidAt;
 
+    // Extended fields for email
+    private String eventDate;
+    private String eventLocation;
+    private Integer guestCount;
+    private Double pricePerGuest;
+    private Double menuTotal;
+    private Double subtotalBeforeDiscount;
+    private Integer loyaltyDiscountPercent;
+    private Double loyaltyDiscountAmount;
+    private String menuItems;
+    private Integer loyaltyPoints;
+
 
     public InvoiceResponseDTO() {}
 
@@ -87,4 +99,34 @@ public class InvoiceResponseDTO {
     public void setStatus(String status) { this.status = status; }
 
     public void setPaidAt(LocalDateTime paidAt) { this.paidAt = paidAt; }
+
+    public String getEventDate() { return eventDate; }
+    public void setEventDate(String eventDate) { this.eventDate = eventDate; }
+
+    public String getEventLocation() { return eventLocation; }
+    public void setEventLocation(String eventLocation) { this.eventLocation = eventLocation; }
+
+    public Integer getGuestCount() { return guestCount; }
+    public void setGuestCount(Integer guestCount) { this.guestCount = guestCount; }
+
+    public String getMenuItems() { return menuItems; }
+    public void setMenuItems(String menuItems) { this.menuItems = menuItems; }
+
+    public Double getPricePerGuest() { return pricePerGuest; }
+    public void setPricePerGuest(Double pricePerGuest) { this.pricePerGuest = pricePerGuest; }
+
+    public Double getMenuTotal() { return menuTotal; }
+    public void setMenuTotal(Double menuTotal) { this.menuTotal = menuTotal; }
+
+    public Double getSubtotalBeforeDiscount() { return subtotalBeforeDiscount; }
+    public void setSubtotalBeforeDiscount(Double subtotalBeforeDiscount) { this.subtotalBeforeDiscount = subtotalBeforeDiscount; }
+
+    public Integer getLoyaltyDiscountPercent() { return loyaltyDiscountPercent; }
+    public void setLoyaltyDiscountPercent(Integer loyaltyDiscountPercent) { this.loyaltyDiscountPercent = loyaltyDiscountPercent; }
+
+    public Double getLoyaltyDiscountAmount() { return loyaltyDiscountAmount; }
+    public void setLoyaltyDiscountAmount(Double loyaltyDiscountAmount) { this.loyaltyDiscountAmount = loyaltyDiscountAmount; }
+
+    public Integer getLoyaltyPoints() { return loyaltyPoints; }
+    public void setLoyaltyPoints(Integer loyaltyPoints) { this.loyaltyPoints = loyaltyPoints; }
 }

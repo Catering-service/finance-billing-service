@@ -90,6 +90,17 @@ public class InvoiceService {
         entity.setInvoiceNumber("INV-" + System.currentTimeMillis());
         Invoice saved = invoiceRepository.save(entity);
         InvoiceResponseDTO response = invoiceMapper.toResponseDTO(saved);
+        // Copy extended fields from request to response for email
+        response.setEventDate(dto.getEventDate());
+        response.setEventLocation(dto.getEventLocation());
+        response.setGuestCount(dto.getGuestCount());
+        response.setPricePerGuest(dto.getPricePerGuest());
+        response.setMenuTotal(dto.getMenuTotal());
+        response.setSubtotalBeforeDiscount(dto.getSubtotalBeforeDiscount());
+        response.setLoyaltyDiscountPercent(dto.getLoyaltyDiscountPercent());
+        response.setLoyaltyDiscountAmount(dto.getLoyaltyDiscountAmount());
+        response.setMenuItems(dto.getMenuItems());
+        response.setLoyaltyPoints(dto.getLoyaltyPoints());
         try {
             emailService.sendInvoice(userEmail, response);
         } catch (Exception e) {
