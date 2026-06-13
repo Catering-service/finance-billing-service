@@ -65,6 +65,8 @@ public class PreInvoiceItemResponseDTO {
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
+    public BigDecimal getOriginalUnitPrice() { return originalUnitPrice; }
+    public BigDecimal getDiscountPercent() { return discountPercent; }
 
     // Set
 
@@ -93,4 +95,7 @@ public class PreInvoiceItemResponseDTO {
     public void setTotalAmount(BigDecimal total_amount) {
         this.totalAmount = total_amount;
     }
+
+    public void setOriginalUnitPrice(BigDecimal v) { this.originalUnitPrice = v; }
+    public void setDiscountPercent(BigDecimal v) { this.discountPercent = v; }
 }
