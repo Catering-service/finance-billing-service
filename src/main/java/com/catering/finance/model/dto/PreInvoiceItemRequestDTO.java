@@ -27,6 +27,9 @@ public class PreInvoiceItemRequestDTO {
     @DecimalMin(value = "0.0", inclusive = false, message = "Total amount must be greater than 0")
     private BigDecimal totalAmount;
 
+    private BigDecimal originalUnitPrice;
+    private BigDecimal discountPercent;
+
     public PreInvoiceItemRequestDTO(){}
 
     public PreInvoiceItemRequestDTO(Integer pre_invoice_id, String description, Integer item_type_id,

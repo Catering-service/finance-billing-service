@@ -37,6 +37,11 @@ public class PreInvoiceItem {
     @DecimalMin(value = "0.0", inclusive = false, message = "Total amount must be greater than 0")
     private BigDecimal totalAmount;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal originalUnitPrice;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal discountPercent;
+
     @AssertTrue(message = "Total amount must equal quantity * unit price")
     public boolean isTotalValid() {
         if (quantity == null || unitPrice == null || totalAmount == null) return true;

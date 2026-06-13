@@ -22,6 +22,9 @@ public class PreInvoiceItemResponseDTO {
 
     private BigDecimal totalAmount;
 
+    private BigDecimal originalUnitPrice;
+    private BigDecimal discountPercent;
+
     public PreInvoiceItemResponseDTO(){}
 
     public PreInvoiceItemResponseDTO(Integer id, PreInvoice preInvoice, String description, ItemType item_type,

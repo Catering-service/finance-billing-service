@@ -20,6 +20,7 @@ public class PreInvoiceResponseDTO {
     private LocalDateTime validUntil;
     private BigDecimal totalPrice;
     private String status;
+    private String extraData;
 
 
     public PreInvoiceResponseDTO(){}

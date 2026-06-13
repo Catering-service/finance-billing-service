@@ -34,6 +34,8 @@ public class PreInvoiceRequestDTO {
     @Pattern(regexp = "PENDING|PAID|CANCELLED")
     private String status;
 
+    private String extraData;
+
 
     public PreInvoiceRequestDTO(){}
 
