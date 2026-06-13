@@ -20,6 +20,7 @@ public class PreInvoiceResponseDTO {
     private LocalDateTime validUntil;
     private BigDecimal totalPrice;
     private String status;
+    private String extraData;
 
 
     public PreInvoiceResponseDTO(){}
@@ -85,6 +86,7 @@ public class PreInvoiceResponseDTO {
     public String getStatus() {
         return status;
     }
+    public String getExtraData() { return extraData; }
 
 
     public void setId(Integer id) {
@@ -130,4 +132,6 @@ public class PreInvoiceResponseDTO {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public void setExtraData(String v) { this.extraData = v; }
 }

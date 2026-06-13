@@ -27,6 +27,9 @@ public class PreInvoiceItemRequestDTO {
     @DecimalMin(value = "0.0", inclusive = false, message = "Total amount must be greater than 0")
     private BigDecimal totalAmount;
 
+    private BigDecimal originalUnitPrice;
+    private BigDecimal discountPercent;
+
     public PreInvoiceItemRequestDTO(){}
 
     public PreInvoiceItemRequestDTO(Integer pre_invoice_id, String description, Integer item_type_id,
@@ -64,6 +67,8 @@ public class PreInvoiceItemRequestDTO {
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
+    public BigDecimal getOriginalUnitPrice() { return originalUnitPrice; }
+    public BigDecimal getDiscountPercent() { return discountPercent; }
 
 
     // Set
@@ -91,4 +96,7 @@ public class PreInvoiceItemRequestDTO {
     public void setTotalAmount(BigDecimal total_amount) {
         this.totalAmount = total_amount;
     }
+
+    public void setOriginalUnitPrice(BigDecimal v) { this.originalUnitPrice = v; }
+    public void setDiscountPercent(BigDecimal v) { this.discountPercent = v; }
 }

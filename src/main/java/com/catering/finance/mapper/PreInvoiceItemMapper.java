@@ -10,15 +10,21 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface PreInvoiceItemMapper {
 
+    @Mapping(target = "originalUnitPrice", source = "originalUnitPrice")
+    @Mapping(target = "discountPercent", source = "discountPercent")
     PreInvoiceItemResponseDTO toResponseDTO(PreInvoiceItem preInvoiceItem);
 
     @Mapping(target = "preInvoice", ignore = true)
     @Mapping(target = "itemType", ignore = true)
     @Mapping(target = "unitPrice", source = "unitPrice")
     @Mapping(target = "totalAmount", source = "totalAmount")
+    @Mapping(target = "originalUnitPrice", source = "originalUnitPrice")
+    @Mapping(target = "discountPercent", source = "discountPercent")
     PreInvoiceItem toEntity(PreInvoiceItemRequestDTO preInvoiceItemDTO);
 
     @Mapping(target = "unitPrice", source = "unitPrice")
     @Mapping(target = "totalAmount", source = "totalAmount")
+    @Mapping(target = "originalUnitPrice", source = "originalUnitPrice")
+    @Mapping(target = "discountPercent", source = "discountPercent")
     PreInvoiceItem updateEntityFromDto(PreInvoiceItemRequestDTO dto, @MappingTarget PreInvoiceItem existing);
 }

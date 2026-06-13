@@ -56,6 +56,25 @@ public class PreInvoice {
     @Pattern(regexp = "PENDING|PAID|CANCELLED", message = "Invalid status")
     private String status;
 
+    // Extra fields for PDF generation
+    private String clientType;
+    private String clientIdNo;
+    private String clientPhone;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal pricePerPerson;
+    private Integer guests;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal discountPercent;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal discountAmount;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal subtotal;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal taxAmount;
+
+    @Column(columnDefinition = "TEXT")
+    private String extraData;
+
     // No-arg constructor
 
     public PreInvoice(){
@@ -181,6 +200,27 @@ public class PreInvoice {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public String getClientType() { return clientType; }
+    public void setClientType(String v) { this.clientType = v; }
+    public String getClientIdNo() { return clientIdNo; }
+    public void setClientIdNo(String v) { this.clientIdNo = v; }
+    public String getClientPhone() { return clientPhone; }
+    public void setClientPhone(String v) { this.clientPhone = v; }
+    public BigDecimal getPricePerPerson() { return pricePerPerson; }
+    public void setPricePerPerson(BigDecimal v) { this.pricePerPerson = v; }
+    public Integer getGuests() { return guests; }
+    public void setGuests(Integer v) { this.guests = v; }
+    public BigDecimal getDiscountPercent() { return discountPercent; }
+    public void setDiscountPercent(BigDecimal v) { this.discountPercent = v; }
+    public BigDecimal getDiscountAmount() { return discountAmount; }
+    public void setDiscountAmount(BigDecimal v) { this.discountAmount = v; }
+    public BigDecimal getSubtotal() { return subtotal; }
+    public void setSubtotal(BigDecimal v) { this.subtotal = v; }
+    public BigDecimal getTaxAmount() { return taxAmount; }
+    public void setTaxAmount(BigDecimal v) { this.taxAmount = v; }
+    public String getExtraData() { return extraData; }
+    public void setExtraData(String v) { this.extraData = v; }
 
     // Equals
     @Override

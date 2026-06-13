@@ -37,6 +37,11 @@ public class PreInvoiceItem {
     @DecimalMin(value = "0.0", inclusive = false, message = "Total amount must be greater than 0")
     private BigDecimal totalAmount;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal originalUnitPrice;
+    @Column(precision = 10, scale = 2)
+    private BigDecimal discountPercent;
+
     @AssertTrue(message = "Total amount must equal quantity * unit price")
     public boolean isTotalValid() {
         if (quantity == null || unitPrice == null || totalAmount == null) return true;
@@ -92,6 +97,8 @@ public class PreInvoiceItem {
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
+    public BigDecimal getOriginalUnitPrice() { return originalUnitPrice; }
+    public BigDecimal getDiscountPercent() { return discountPercent; }
 
     // Set
 
@@ -123,6 +130,9 @@ public class PreInvoiceItem {
     public void setTotalAmount(BigDecimal total_amount) {
         this.totalAmount = total_amount;
     }
+
+    public void setOriginalUnitPrice(BigDecimal v) { this.originalUnitPrice = v; }
+    public void setDiscountPercent(BigDecimal v) { this.discountPercent = v; }
 
     // Equals
     @Override

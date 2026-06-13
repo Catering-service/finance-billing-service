@@ -56,8 +56,8 @@ public class PreInvoiceService {
     public PreInvoiceResponseDTO createPreInvoice(PreInvoiceRequestDTO dto, String userEmail) {
         PreInvoice entity = preInvoiceMapper.toEntity(dto);
         entity.setIssueDate(LocalDateTime.now());
-
         entity.setUserEmail(userEmail);
+        entity.setExtraData(dto.getExtraData());
 
         PreInvoice saved = preInvoiceRepository.save(entity);
         return preInvoiceMapper.toResponseDTO(saved);

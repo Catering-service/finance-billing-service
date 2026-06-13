@@ -34,6 +34,8 @@ public class PreInvoiceRequestDTO {
     @Pattern(regexp = "PENDING|PAID|CANCELLED")
     private String status;
 
+    private String extraData;
+
 
     public PreInvoiceRequestDTO(){}
 
@@ -92,6 +94,7 @@ public class PreInvoiceRequestDTO {
     public String getStatus() {
         return status;
     }
+    public String getExtraData() { return extraData; }
 
 
     public void setEventId(Integer eventId) {
@@ -133,4 +136,6 @@ public class PreInvoiceRequestDTO {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public void setExtraData(String v) { this.extraData = v; }
 }

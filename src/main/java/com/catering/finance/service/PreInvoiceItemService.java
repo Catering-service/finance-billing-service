@@ -76,6 +76,8 @@ public class PreInvoiceItemService {
 
         entity.setPreInvoice(preInvoice);
         entity.setItemType(itemType);
+        entity.setOriginalUnitPrice(dto.getOriginalUnitPrice());
+        entity.setDiscountPercent(dto.getDiscountPercent());
 
         PreInvoiceItem saved = preInvoiceItemRepository.save(entity);
 
