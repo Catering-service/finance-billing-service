@@ -97,6 +97,8 @@ public class PreInvoiceItem {
     public BigDecimal getTotalAmount() {
         return totalAmount;
     }
+    public BigDecimal getOriginalUnitPrice() { return originalUnitPrice; }
+    public BigDecimal getDiscountPercent() { return discountPercent; }
 
     // Set
 
@@ -128,6 +130,9 @@ public class PreInvoiceItem {
     public void setTotalAmount(BigDecimal total_amount) {
         this.totalAmount = total_amount;
     }
+
+    public void setOriginalUnitPrice(BigDecimal v) { this.originalUnitPrice = v; }
+    public void setDiscountPercent(BigDecimal v) { this.discountPercent = v; }
 
     // Equals
     @Override
