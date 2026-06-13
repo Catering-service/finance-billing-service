@@ -9,6 +9,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping({"/api/payments", "/api/admin/payments"})
 public class PaymentController {
@@ -41,6 +43,12 @@ public class PaymentController {
     @GetMapping("/{id}")
     public PaymentResponseDTO getById(@PathVariable Integer id){
         return paymentService.getPaymentById(id);
+    }
+
+    // GET BY EVENT ID
+    @GetMapping("/by-event/{eventId}")
+    public List<PaymentResponseDTO> getByEventId(@PathVariable Long eventId) {
+        return paymentService.getPaymentsByEventId(eventId);
     }
 
     // CREATE

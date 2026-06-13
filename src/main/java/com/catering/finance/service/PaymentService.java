@@ -68,6 +68,13 @@ public class PaymentService {
                         new ResourceNotFoundException("Payment not found with id: " + id));
     }
 
+    public List<PaymentResponseDTO> getPaymentsByEventId(Long eventId) {
+        return paymentRepository.findByEventId(eventId)
+                .stream()
+                .map(paymentMapper::toResponseDTO)
+                .toList();
+    }
+
     @Transactional
     public PaymentResponseDTO createPayment(PaymentRequestDTO dto) {
 
