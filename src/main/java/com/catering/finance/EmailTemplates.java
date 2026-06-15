@@ -46,7 +46,7 @@ public class EmailTemplates {
             try {
                 JsonNode items = mapper.readTree(menuItemsJson);
                 for (JsonNode item : items) {
-                    String name = item.has("name") ? item.get("name").asText() : "—";
+                    String name = item.has("name") ? item.get("name").asText() : "-";
                     double price = item.has("total") ? item.get("total").asDouble()
                             : (item.has("price") ? item.get("price").asDouble() : 0);
                     int qty = item.has("quantity") ? item.get("quantity").asInt() : 1;

@@ -69,7 +69,7 @@ public class PaymentController {
         return Map.of("clientSecret", intent.getClientSecret());
     }
 
-    // Stripe webhook — ažurira status nakon uspješnog plaćanja
+    // Stripe webhook - ažurira status nakon uspješnog plaćanja
     @PostMapping("/webhook")
     public ResponseEntity<String> webhook(
             @RequestBody String payload,
