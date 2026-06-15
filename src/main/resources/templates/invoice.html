@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body style="margin:0;padding:0;background-color:#0a0a0a;font-family:'Segoe UI',Arial,sans-serif;">
+<div style="max-width:600px;margin:40px auto;padding:0 16px;">
+
+    <div style="text-align:center;padding:32px 0 24px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+            <tr>
+                <td style="vertical-align:middle;padding-right:12px;">
+                    <img src="cid:logo"
+                         alt="Elite Events & Catering"
+                         width="42"
+                         height="42"
+                         style="display:block;border-radius:16px;">
+                </td>
+                <td style="vertical-align:middle;text-align:left;">
+                    <div style="color:#ffffff;font-size:20px;font-weight:600;line-height:1.1;">
+                        Elite Events
+                    </div>
+                    <div style="color:#f97316;font-size:16px;line-height:1.1;margin-top:2px;">
+                        &amp; Catering
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="background:#1a1a1a;border-radius:16px;padding:36px;border:1px solid #2a2a2a;">
+
+        <div style="border-left:3px solid #f97316;padding-left:16px;margin-bottom:28px;">
+            <h2 style="margin:0 0 6px;color:white;font-size:22px;font-weight:700;">Faktura kreirana</h2>
+            <p style="margin:0;color:#888;font-size:14px;">Poštovani, u nastavku su detalji vaše fakture.</p>
+        </div>
+
+        <div style="background:#111;border-radius:12px;padding:24px;margin-bottom:28px;">
+            <table width="100%" style="border-collapse:collapse;">
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Broj fakture:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${invoiceNumber}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Datum izdavanja:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${issueDate}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Događaj:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${eventName}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Datum održavanja:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${eventDate}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Lokacija:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${eventLocation}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Broj gostiju:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${guestCount}"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" style="padding:8px 0;border-top:1px solid #2a2a2a;"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:8px 0;">Cijena po gostu:</td>
+                    <td style="color:white;font-size:14px;text-align:right;padding:8px 0;" th:text="${pricePerGuest}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:8px 0;" th:text="${baseTotalLabel}"></td>
+                    <td style="color:white;font-size:14px;text-align:right;padding:8px 0;" th:text="${baseTotal}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:8px 0;">Cijena menija:</td>
+                    <td style="color:white;font-size:14px;text-align:right;padding:8px 0;" th:text="${menuTotal}"></td>
+                </tr>
+
+                <!-- Menu items -->
+                <th:block th:if="${not #lists.isEmpty(menuItems)}">
+                    <tr>
+                        <td colspan="2" style="color:white;font-size:13px;padding:8px 0;border-top:1px solid #2a2a2a;">
+                            <strong>Stavke menija:</strong>
+                        </td>
+                    </tr>
+                    <tr th:each="item : ${menuItems}">
+                        <td style="color:#888;font-size:12px;padding:4px 0 4px 16px;">
+                            <span th:text="${item.name}"></span>
+                            <span th:if="${item.quantity > 1}" th:text="' ×' + ${item.quantity}"></span>
+                        </td>
+                        <td style="color:white;font-size:12px;text-align:right;padding:4px 0;" th:text="${item.totalFormatted}"></td>
+                    </tr>
+                </th:block>
+
+                <!-- Loyalty discount -->
+                <th:block th:if="${hasDiscount}">
+                    <tr>
+                        <td colspan="2" style="padding:8px 0;border-top:1px solid #2a2a2a;"></td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888;font-size:14px;padding:8px 0;">Međuzbir:</td>
+                        <td style="color:white;font-size:14px;text-align:right;padding:8px 0;" th:text="${subtotal}"></td>
+                    </tr>
+                    <tr>
+                        <td style="color:#22c55e;font-size:14px;padding:8px 0;" th:text="${discountLabel}"></td>
+                        <td style="color:#22c55e;font-size:14px;text-align:right;padding:8px 0;" th:text="'−' + ${discountAmount}"></td>
+                    </tr>
+                </th:block>
+
+                <tr>
+                    <td colspan="2" style="padding:8px 0;border-top:1px solid #2a2a2a;"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Rok plaćanja:</td>
+                    <td style="color:white;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="${dueDate}"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Ukupan iznos:</td>
+                    <td style="color:#f97316;font-weight:700;font-size:18px;text-align:right;padding:10px 0;" th:text="${amount} + ' KM'"></td>
+                </tr>
+
+                <tr>
+                    <td style="color:#888;font-size:14px;padding:10px 0;">Lojalnost poeni:</td>
+                    <td style="color:#f97316;font-weight:600;font-size:14px;text-align:right;padding:10px 0;" th:text="'+' + ${loyaltyPoints} + ' poena'"></td>
+                </tr>
+
+            </table>
+        </div>
+
+        <p style="margin:0;color:#555;font-size:14px;text-align:center;">
+            Hvala što koristite naše usluge. Za pitanja kontaktirajte nas.<br>
+            <span style="color:#f97316;">Elite Events &amp; Catering</span> - Sarajevo, BiH
+        </p>
+
+    </div>
+
+    <p style="text-align:center;color:#333;font-size:12px;margin:20px 20px 40px;">
+        &copy; 2026 Elite Events &amp; Catering. Sva prava zadržana.
+    </p>
+
+</div>
+</body>
+</html>
