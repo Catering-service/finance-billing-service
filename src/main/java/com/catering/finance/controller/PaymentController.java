@@ -46,9 +46,6 @@ public class PaymentController {
         this.preInvoiceRepository = preInvoiceRepository;
     }
 
-    @Value("${stripe.webhook-secret}")
-    private String webhookSecret;
-
     @PostMapping("/create-payment-intent")
     public Map<String, String> createPaymentIntent(@RequestBody Map<String, Object> body) throws StripeException {
         double amount = Double.parseDouble(body.get("amount").toString());
@@ -60,7 +57,6 @@ public class PaymentController {
                 .putMetadata("eventId", body.get("eventId").toString())
                 .putMetadata("paymentTypeId", body.get("paymentTypeId").toString());
 
-        // Dodaj preInvoiceId u metadata samo ako postoji
         if (body.get("preInvoiceId") != null) {
             paramsBuilder.putMetadata("preInvoiceId", body.get("preInvoiceId").toString());
         }
@@ -69,48 +65,6 @@ public class PaymentController {
         return Map.of("clientSecret", intent.getClientSecret());
     }
 
-    // Stripe webhook - ažurira status nakon uspješnog plaćanja
-    @PostMapping("/webhook")
-    public ResponseEntity<String> webhook(
-            @RequestBody String payload,
-            @RequestHeader("Stripe-Signature") String sigHeader) {
-
-        Event event;
-        try {
-            event = Webhook.constructEvent(payload, sigHeader, webhookSecret);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body("Invalid signature");
-        }
-
-        if ("payment_intent.succeeded".equals(event.getType())) {
-            PaymentIntent intent = (PaymentIntent) event.getDataObjectDeserializer()
-                    .getObject().orElseThrow();
-
-            Map<String, String> metadata = intent.getMetadata();
-            Long eventId = Long.parseLong(metadata.get("eventId"));
-            Integer paymentTypeId = Integer.parseInt(metadata.get("paymentTypeId"));
-            BigDecimal amount = BigDecimal.valueOf(intent.getAmount()).divide(BigDecimal.valueOf(100));
-
-            // Ažuriraj predračun ako postoji
-            if (metadata.containsKey("preInvoiceId")) {
-                Integer preInvoiceId = Integer.parseInt(metadata.get("preInvoiceId"));
-                preInvoiceRepository.findById(preInvoiceId).ifPresent(inv -> {
-                    inv.setStatus("PAID");
-                    preInvoiceRepository.save(inv);
-                });
-            }
-
-            // Uvijek kreiraj Payment zapis
-            Payment payment = new Payment();
-            payment.setEventId(eventId);
-            payment.setPrice(amount);
-            payment.setDate(LocalDateTime.now());
-            paymentTypeRepository.findById(paymentTypeId).ifPresent(payment::setPaymentType);
-            paymentRepository.save(payment);
-        }
-
-        return ResponseEntity.ok("OK");
-    }
 
     // GET ALL WITH PAGINATION
     @GetMapping
