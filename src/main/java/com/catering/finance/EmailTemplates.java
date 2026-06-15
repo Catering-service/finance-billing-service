@@ -13,7 +13,7 @@ public class EmailTemplates {
     private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern("dd.MM.yyyy.", Locale.forLanguageTag("bs"));
     private static final ObjectMapper mapper = new ObjectMapper();
 
-    public static String invoiceEmail(InvoiceResponseDTO invoice) {
+    public static String invoiceEmail(InvoiceResponseDTO invoice, String frontendBaseUrl) {
         String eventName = invoice.getEventName() != null && !invoice.getEventName().isBlank()
                 ? invoice.getEventName() : "N/A";
         String dueDate = invoice.getPaymentDue() != null
@@ -199,7 +199,7 @@ public class EmailTemplates {
                 "</div>" +
 
                 "<div style=\"text-align:center;margin-bottom:28px;\">" +
-                "<a href=\"http://localhost:5173\" style=\"display:inline-block;background:#f97316;color:white;font-weight:700;font-size:15px;padding:14px 36px;border-radius:8px;text-decoration:none;\">" +
+                "<a href=\"" + frontendBaseUrl + "\" style=\"display:inline-block;background:#f97316;color:white;font-weight:700;font-size:15px;padding:14px 36px;border-radius:8px;text-decoration:none;\">" +
                 "Pogledajte fakturu" +
                 "</a>" +
                 "</div>" +
