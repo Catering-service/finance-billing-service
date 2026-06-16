@@ -23,7 +23,7 @@ public class InvoiceService {
 
     public InvoiceService(InvoiceRepository invoiceRepository,
                           InvoiceMapper invoiceMapper,
-                          EmailService emailService){
+                          EmailService emailService) {
         this.invoiceRepository = invoiceRepository;
         this.invoiceMapper = invoiceMapper;
         this.emailService = emailService;
@@ -46,7 +46,7 @@ public class InvoiceService {
                 .map(invoiceMapper::toResponseDTO);
     }
 
-    public InvoiceResponseDTO getInvoiceById(Integer id){
+    public InvoiceResponseDTO getInvoiceById(Integer id) {
         return invoiceRepository.findById(id)
                 .map(invoiceMapper::toResponseDTO)
                 .orElseThrow(() ->
@@ -105,7 +105,7 @@ public class InvoiceService {
             emailService.sendInvoice(userEmail, response);
         } catch (Exception e) {
             // Email failure shouldn't break the invoice creation
-            System.err.println("Email sending failed: " + e.getMessage());
+            // System.err.println("Email sending failed: " + e.getMessage());
         }
         return response;
     }
