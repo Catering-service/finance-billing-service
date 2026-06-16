@@ -1,7 +1,6 @@
 package com.catering.finance.controller;
 
 import com.catering.finance.exception.ResourceNotFoundException;
-import com.catering.finance.model.dto.InvoiceResponseDTO;
 import com.catering.finance.model.dto.PreInvoiceRequestDTO;
 import com.catering.finance.model.dto.PreInvoiceResponseDTO;
 import com.catering.finance.service.PreInvoiceService;
@@ -12,6 +11,8 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -20,11 +21,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -144,12 +143,21 @@ class PreInvoiceControllerTest {
                 "PENDING"
         );
 
-        when(preInvoiceService.createPreInvoice(any(PreInvoiceRequestDTO.class), "email@gmail.com"))
-                .thenReturn(responseDTO);
+        when(preInvoiceService.createPreInvoice(
+                any(PreInvoiceRequestDTO.class),
+                eq("email@gmail.com")
+        )).thenReturn(responseDTO);
+
+        Authentication authentication =
+                new UsernamePasswordAuthenticationToken(
+                        "email@gmail.com",
+                        null
+                );
 
         // WHEN & THEN
         mockMvc.perform(
                         post("/api/preinvoices")
+                                .principal(authentication)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(requestDTO))
                 )

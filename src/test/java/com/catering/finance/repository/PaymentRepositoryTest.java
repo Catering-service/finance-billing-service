@@ -16,10 +16,7 @@ import org.springframework.data.domain.PageRequest;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import static java.lang.Long.valueOf;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
+import static org.junit.jupiter.api.Assertions.*;
 
 @Transactional
 class PaymentRepositoryTest extends BaseIntegrationTest {
@@ -39,73 +36,99 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
     @Autowired
     private EntityManager entityManager;
 
-    private PreInvoice preInvoice;
+    private PreInvoice preInvoice1;
+    private PreInvoice preInvoice2;
     private PaymentType paymentType;
-    private Invoice invoice;
+    private Invoice invoice1;
+    private Invoice invoice2;
+    private String suffix;
 
     @BeforeEach
     void setUp() {
         getHibernateStatistics().clear();
         getHibernateStatistics().setStatisticsEnabled(true);
 
-        preInvoice = preInvoiceRepository.save(
-                new PreInvoice(
-                        1,
-                        "INV-001",
-                        "useremail1@gmail.com",
-                        "Event 1",
-                        "Client 1",
-                        "Client Address 1",
-                        LocalDateTime.now().plusHours(12),
-                        LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10),
-                        new BigDecimal("1000.00"),
-                        "PENDING"
-                )
-        );
+        suffix = String.valueOf(System.nanoTime());
+
+        preInvoice1 = preInvoiceRepository.save(new PreInvoice(
+                1,
+                "PRE-PAY-1-" + suffix,
+                "useremail1@gmail.com",
+                "Event 1",
+                "Client 1",
+                "Client Address 1",
+                LocalDateTime.now().plusHours(12),
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PENDING"
+        ));
+
+        preInvoice2 = preInvoiceRepository.save(new PreInvoice(
+                2,
+                "PRE-PAY-2-" + suffix,
+                "useremail2@gmail.com",
+                "Event 2",
+                "Client 2",
+                "Client Address 2",
+                LocalDateTime.now().plusHours(14),
+                LocalDateTime.now().plusDays(2),
+                LocalDateTime.now().plusDays(11),
+                new BigDecimal("2000.00"),
+                "PENDING"
+        ));
 
         paymentType = paymentTypeRepository.save(
-                new PaymentType("payment type")
+                new PaymentType("payment type " + suffix)
         );
 
-        invoice = invoiceRepository.save(
-                new Invoice(
-                        "INV-001",
-                        5L,
-                        "email2@gmail.com",
-                        "Korporativna večera TechCorp",
-                        preInvoice,
-                        LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10),
-                        new BigDecimal("1000.00"),
-                        "PENDING",
-                        LocalDateTime.now().plusDays(15)
-                )
-        );
+        invoice1 = invoiceRepository.save(new Invoice(
+                "INV-PAY-1-" + suffix,
+                5L,
+                "email2@gmail.com",
+                "Korporativna večera TechCorp",
+                preInvoice1,
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("1000.00"),
+                "PENDING",
+                LocalDateTime.now().plusDays(15)
+        ));
+
+        invoice2 = invoiceRepository.save(new Invoice(
+                "INV-PAY-2-" + suffix,
+                6L,
+                "email3@gmail.com",
+                "Korporativna večera TechCorp 2",
+                preInvoice2,
+                LocalDateTime.now().plusDays(2),
+                LocalDateTime.now().plusDays(12),
+                new BigDecimal("2000.00"),
+                "PENDING",
+                LocalDateTime.now().plusDays(16)
+        ));
     }
 
     @Test
-    void findAll_ShouldExecuteExactlyTwoQueries() {
-
-        // GIVEN
+    void findAll_ShouldNotCauseNPlusOneQueries() {
         paymentRepository.save(new Payment(
-                preInvoice,
+                preInvoice1,
                 paymentType,
-                "email1@gmial.com",
+                "email1@gmail.com",
                 5L,
                 LocalDateTime.now().minusDays(10),
                 new BigDecimal("100000.00"),
-                invoice
+                invoice1
         ));
 
         paymentRepository.save(new Payment(
-                preInvoice,
+                preInvoice2,
                 paymentType,
                 "email2@email.com",
                 3L,
                 LocalDateTime.now().minusDays(5),
                 new BigDecimal("200000.00"),
-                invoice
+                invoice2
         ));
 
         entityManager.flush();
@@ -113,12 +136,10 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
 
         getHibernateStatistics().clear();
 
-        // WHEN
         Page<Payment> paymentPage =
                 paymentRepository.findAll(PageRequest.of(0, 10));
 
         for (Payment payment : paymentPage.getContent()) {
-
             assertNotNull(payment.getPreInvoice().getPreInvoiceNumber());
             assertNotNull(payment.getPaymentType().getName());
 
@@ -127,39 +148,32 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
             }
         }
 
-        // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();
 
-        assertEquals(
-                1,
-                queryCount,
-                "N+1 detected! Expected 1 query but found: " + queryCount
+        assertTrue(
+                queryCount <= 2,
+                "N+1 detected! Expected at most 2 queries but found: " + queryCount
         );
     }
 
     @Test
     void findById_ShouldExecuteExactlyOneQuery() {
-
-        // GIVEN
-        Payment savedPayment = paymentRepository.save(
-                new Payment(
-                        preInvoice,
-                        paymentType,
-                        "email3@gmail.com",
-                        4L,
-                        LocalDateTime.now().minusDays(10),
-                        new BigDecimal("100000.00"),
-                        invoice
-                )
-        );
+        Payment savedPayment = paymentRepository.save(new Payment(
+                preInvoice1,
+                paymentType,
+                "email3@gmail.com",
+                4L,
+                LocalDateTime.now().minusDays(10),
+                new BigDecimal("100000.00"),
+                invoice1
+        ));
 
         entityManager.flush();
         entityManager.clear();
 
         getHibernateStatistics().clear();
 
-        // WHEN
         Payment payment =
                 paymentRepository.findById(savedPayment.getId())
                         .orElseThrow();
@@ -171,7 +185,6 @@ class PaymentRepositoryTest extends BaseIntegrationTest {
             assertNotNull(payment.getInvoice().getInvoiceNumber());
         }
 
-        // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();
 

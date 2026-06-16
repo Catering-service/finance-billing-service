@@ -4,25 +4,24 @@ package com.catering.finance.controller;
 import com.catering.finance.exception.ResourceNotFoundException;
 import com.catering.finance.model.dto.InvoiceRequestDTO;
 import com.catering.finance.model.dto.InvoiceResponseDTO;
-import com.catering.finance.model.entity.PreInvoice;
 import com.catering.finance.service.InvoiceService;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.joda.time.LocalDate;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.http.MediaType;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
-import static org.mockito.ArgumentMatchers.*;
+import org.springframework.http.MediaType;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -139,12 +138,21 @@ class InvoiceControllerTest {
                 LocalDateTime.now().plusDays(15)
         );
 
-        when(invoiceService.createInvoice(any(InvoiceRequestDTO.class)))
-                .thenReturn(responseDTO);
+        when(invoiceService.createInvoice(
+                any(InvoiceRequestDTO.class),
+                eq("email@gmail.com")
+        )).thenReturn(responseDTO);
+
+        Authentication authentication =
+                new UsernamePasswordAuthenticationToken(
+                        "email@gmail.com",
+                        null
+                );
 
         // WHEN & THEN
         mockMvc.perform(
                         post("/api/invoices")
+                                .principal(authentication)
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(requestDTO))
                 )

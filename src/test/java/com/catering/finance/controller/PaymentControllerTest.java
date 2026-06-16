@@ -6,16 +6,17 @@ import com.catering.finance.model.dto.PaymentResponseDTO;
 import com.catering.finance.model.entity.Invoice;
 import com.catering.finance.model.entity.PaymentType;
 import com.catering.finance.model.entity.PreInvoice;
+import com.catering.finance.repository.PaymentRepository;
+import com.catering.finance.repository.PaymentTypeRepository;
+import com.catering.finance.repository.PreInvoiceRepository;
 import com.catering.finance.service.PaymentService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -42,6 +43,15 @@ class PaymentControllerTest {
 
     @MockitoBean
     private PaymentService paymentService;
+
+    @MockitoBean
+    private PaymentRepository paymentRepository;
+
+    @MockitoBean
+    private PaymentTypeRepository paymentTypeRepository;
+
+    @MockitoBean
+    private PreInvoiceRepository preInvoiceRepository;
 
     @Test
     void getAll_ShouldReturnList() throws Exception {

@@ -16,19 +16,20 @@ class PreInvoiceRepositoryTest extends BaseIntegrationTest {
     @Autowired
     private PreInvoiceRepository preInvoiceRepository;
 
+    private String suffix;
+
     @BeforeEach
     void setUp() {
         getHibernateStatistics().clear();
         getHibernateStatistics().setStatisticsEnabled(true);
+        suffix = String.valueOf(System.nanoTime());
     }
 
     @Test
     void findAll_ShouldExecuteExactlyOneQuery() {
-
-        // GIVEN
         preInvoiceRepository.save(new PreInvoice(
                 1,
-                "PRE-5001",
+                "PRE-5001-" + suffix,
                 "useremail@gmail.com",
                 "Event 1",
                 "Client 1",
@@ -42,7 +43,7 @@ class PreInvoiceRepositoryTest extends BaseIntegrationTest {
 
         preInvoiceRepository.save(new PreInvoice(
                 2,
-                "PRE-5002",
+                "PRE-5002-" + suffix,
                 "useremail@gmail.com",
                 "Event 1",
                 "Client 1",
@@ -56,10 +57,8 @@ class PreInvoiceRepositoryTest extends BaseIntegrationTest {
 
         getHibernateStatistics().clear();
 
-        // WHEN
         preInvoiceRepository.findAll();
 
-        // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();
 
@@ -72,30 +71,24 @@ class PreInvoiceRepositoryTest extends BaseIntegrationTest {
 
     @Test
     void findById_ShouldExecuteExactlyOneQuery() {
-
-        // GIVEN
-        PreInvoice preInvoice = preInvoiceRepository.save(
-                new PreInvoice(
-                        1,
-                        "PRE-5001",
-                        "useremail@gmail.com",
-                        "Event 1",
-                        "Client 1",
-                        "Client Address 1",
-                        LocalDateTime.now().plusHours(12),
-                        LocalDateTime.now().plusDays(1),
-                        LocalDateTime.now().plusDays(10),
-                        new BigDecimal("100000"),
-                        "PENDING"
-                )
-        );
+        PreInvoice preInvoice = preInvoiceRepository.save(new PreInvoice(
+                3,
+                "PRE-5003-" + suffix,
+                "useremail3@gmail.com",
+                "Event 3",
+                "Client 3",
+                "Client Address 3",
+                LocalDateTime.now().plusHours(12),
+                LocalDateTime.now().plusDays(1),
+                LocalDateTime.now().plusDays(10),
+                new BigDecimal("100000"),
+                "PENDING"
+        ));
 
         getHibernateStatistics().clear();
 
-        // WHEN
         preInvoiceRepository.findById(preInvoice.getId());
 
-        // THEN
         long queryCount =
                 getHibernateStatistics().getPrepareStatementCount();
 
